@@ -107,3 +107,45 @@ export function websiteSchema() {
     },
   };
 }
+
+export function profilePageSchema(dateModified = '2026-12-26') {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    dateModified,
+    url: `${SITE.url}/`,
+    name: SITE.title,
+    mainEntity: {
+      '@type': 'Person',
+      name: SITE.name,
+      url: `${SITE.url}/`,
+      image: SITE.ogImage,
+      jobTitle: SITE.jobTitle,
+      worksFor: {
+        '@type': 'Organization',
+        name: SITE.company,
+      },
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: SITE.location,
+        addressRegion: 'NY',
+        addressCountry: 'US',
+      },
+      sameAs: SITE.sameAs,
+      knowsAbout: SITE.knowsAbout,
+    },
+  };
+}
+
+export function breadcrumbSchema(items: { name: string; path: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: new URL(item.path, SITE.url).toString(),
+    })),
+  };
+}

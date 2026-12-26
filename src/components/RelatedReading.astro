@@ -1,0 +1,111 @@
+---
+interface RelatedItem {
+  kicker: string;
+  title: string;
+  href: string;
+  blurb: string;
+}
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const ALL_ITEMS: RelatedItem[] = [
+  {
+    kicker: 'The Idea',
+    title: 'Green Jobs Lie',
+    href: '/green-jobs-lie/',
+    blurb: 'Why green pipelines pass while silently returning wrong data — and the 4 failures that prove it.',
+  },
+  {
+    kicker: 'Post-Mortem',
+    title: 'The Approval Queue Was Lying',
+    href: '/blog/approval-queue-lying/',
+    blurb: 'How a cross-system INNER JOIN silently hid 15% of pending purchase orders (85% → 100% visibility).',
+  },
+  {
+    kicker: 'Post-Mortem',
+    title: 'One Approval, Two Writes',
+    href: '/blog/one-approval-two-writes/',
+    blurb: 'Why Date.now() dedupe keys fail — and how business-key IDs + atomic claim gates stop duplicate ERP writes.',
+  },
+  {
+    kicker: 'Open Source',
+    title: 'The Compounding Lab (production-ai-lab)',
+    href: '/lab/',
+    blurb: 'Six weekly runnable proofs: Snowflake dependency mapper, blast-radius graph, and AI eval harnesses.',
+  },
+];
+
+const related = ALL_ITEMS.filter((item) => item.href !== currentPath).slice(0, 3);
+---
+
+<section class="related-sec" aria-label="Related reading and open-source proof">
+  <div class="mono related-head">RELATED READING &amp; PROOF</div>
+  <div class="related-grid">
+    {related.map((item) => (
+      <a class="related-card" href={item.href}>
+        <span class="mono related-kicker">{item.kicker}</span>
+        <strong class="display related-title">{item.title} →</strong>
+        <span class="related-blurb">{item.blurb}</span>
+      </a>
+    ))}
+  </div>
+</section>
+
+<style>
+.related-sec {
+  margin-top: 38px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.related-head {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.related-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  text-decoration: none !important;
+  box-shadow: var(--shadow);
+  transition: border-color 0.15s ease;
+}
+.related-card:hover {
+  border-color: var(--accent);
+}
+.related-kicker {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.related-title {
+  font-size: 16.5px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.related-blurb {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+@media (max-width: 680px) {
+  .related-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

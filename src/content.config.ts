@@ -12,6 +12,8 @@ const blog = defineCollection({
     updatedAt: z.string().optional(),
     readingTime: z.string().default('6 min read'),
     summary: z.string(),
+    keywords: z.array(z.string()).default([]),
+    ogImage: z.string().optional(),
     featured: z.boolean().default(true),
   }),
 });

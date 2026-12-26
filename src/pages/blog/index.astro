@@ -33,7 +33,13 @@ const blogSchema = {
   title={`Blog — ${SITE.name} | ${SITE.brand}`}
   description="Practical lessons from production data systems — what breaks, why it breaks, and how to check your own. Written by Jugal Sheth, Senior AI Data Engineer in New York City."
   ogDescription="Practical lessons from production data systems — what breaks, why it breaks, and how to check your own."
+  ogImage="/og/blog.png"
+  ogImageAlt="Blog — Production lessons from Jugal Sheth"
   canonicalPath="/blog/"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Blog', path: '/blog/' },
+  ]}
   jsonLd={blogSchema}
 >
   <h1>Blog</h1>
