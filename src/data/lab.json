@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-26T03:25:00Z",
+  "syncedAt": "2026-12-26T04:30:00Z",
   "github": {
     "publicRepos": 47,
     "username": "jugalsheth"
@@ -9,8 +9,8 @@
     "repoUrl": "https://github.com/jugalsheth/agency-in-a-box",
     "release": "v0.3.0",
     "license": "MIT",
-    "tests": 305,
-    "tagline": "One idea in → a gated multi-surface ContentPack out (reel script, LinkedIn post, carousel, newsletter). Real source research, 3-tier eval gate, human-approved, provider-agnostic.",
+    "tests": 323,
+    "tagline": "One idea in → a gated multi-surface ContentPack out (reel script, LinkedIn post, carousel, newsletter). Real source research, 3-tier eval gate, calibration evidence pack, human-approved, provider-agnostic.",
     "zeroCloneCmd": "uvx --from git+https://github.com/jugalsheth/agency-in-a-box agency demo"
   },
   "productionAiLab": {
@@ -18,8 +18,16 @@
     "repoUrl": "https://github.com/jugalsheth/production-ai-lab",
     "quarter": "Q1: Proof & evals",
     "tagline": "One small proof a week: reproducing or hardening top AI & data work through a production lens — parity checks, evals, cost, and failure modes.",
-    "nextUp": "Mapper W4 — audit kit + README",
+    "nextUp": "Q2 arc — live lineage & production evals",
     "weeks": [
+      {
+        "week": "2026-W52",
+        "title": "Snowflake mapper audit kit (W4)",
+        "slug": "2026-W52-snowflake-mapper-audit-kit",
+        "url": "https://github.com/jugalsheth/production-ai-lab/tree/main/2026-W52-snowflake-mapper-audit-kit",
+        "parity": "6/6",
+        "proof": "End-to-end Snowflake dependency audit kit with 9 deterministic checks, tamper-evident provenance, policy packs, and waivers. 14/14 pytest passing."
+      },
       {
         "week": "2026-W52",
         "title": "raven-audit mini",

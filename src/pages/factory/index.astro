@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Factory3D from '../../components/Factory3D.astro';
+import { SITE, breadcrumbSchema } from '../../data/site';
+---
+
+<BaseLayout
+  title={`The Data Factory (3D) — ${SITE.name}`}
+  description="Walk through The Data Factory — an interactive 3D WebGL spatial map of production systems, real-time CDC pipelines, and silent failure sites."
+  ogImage="/og/factory.png"
+  ogImageAlt="The Data Factory — Interactive 3D portfolio by Jugal Sheth"
+  canonicalPath="/factory/"
+  jsonLd={breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'The Data Factory (3D)', path: '/factory/' },
+  ])}
+  bodyClass="factory-page"
+>
+  <script is:inline slot="head-pre">
+    window.__worldOK = false;
+    window.__worldWhy = '';
+    (function () {
+      try {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          window.__worldWhy = 'reduced-motion';
+          return;
+        }
+        var c = document.createElement('canvas');
+        var gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+        if (!gl) {
+          window.__worldWhy = 'no-webgl';
+          return;
+        }
+        window.__worldOK = true;
+        document.documentElement.classList.add('view-world');
+      } catch (e) {
+        window.__worldWhy = 'no-webgl';
+      }
+    })();
+  </script>
+
+  <header class="f-header">
+    <div class="f-bar">
+      <a href="/" class="f-back">← Back to jugalsheth.com</a>
+      <h1 class="f-title">The Data Factory <span>/ Spatial 3D Mode</span></h1>
+      <div class="f-links">
+        <a href="/lab/">Lab</a>
+        <a href="/blog/">Blog</a>
+        <a href="/resume/">Resume</a>
+      </div>
+    </div>
+  </header>
+
+  <div id="main-content">
+    <Factory3D />
+  </div>
+
+  <main class="wrap f-fallback">
+    <h2>The Data Factory — List Overview</h2>
+    <p style="color:var(--muted);max-width:600px">
+      Your browser either prefers reduced motion or has WebGL disabled, so the 3D world stayed off. Explore the full editorial experience on the <a href="/" style="color:var(--accent)">homepage →</a>
+    </p>
+  </main>
+</BaseLayout>
+
+<style is:global>
+.f-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(246, 241, 231, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.f-bar {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.f-back {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.f-title {
+  font-family: "Inter Variable", Inter, -apple-system, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+.f-title span {
+  color: var(--muted);
+  font-weight: 400;
+}
+.f-links {
+  display: flex;
+  gap: 14px;
+  font-size: 13px;
+}
+.f-links a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.f-links a:hover {
+  color: var(--ink);
+}
+.f-fallback {
+  max-width: 720px;
+  margin: 48px auto;
+  padding: 0 20px;
+}
+html.view-world .f-fallback {
+  display: none;
+}
+
+/* 3D Factory layout rules */
+.hud { position: sticky; top: 54px; z-index: 49; background: rgba(255, 253, 248, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+.hud-in { max-width: 1180px; margin: 0 auto; padding: 8px 20px; display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; min-width: 0; }
+.youare { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.08em; color: var(--muted); white-space: nowrap; flex: 0 0 auto; }
+.youare b { color: var(--accent); font-weight: 700; }
+.zonemap { display: flex; gap: 6px; flex-wrap: nowrap; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; align-items: center; padding: 2px 1px; }
+.zonemap::-webkit-scrollbar { display: none; }
+.zonebtn { font-family: "JetBrains Mono", monospace; font-size: 11px; background: transparent; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 6px 10px; cursor: pointer; white-space: nowrap; flex: 0 0 auto; }
+.zonebtn.active { color: #FFFDF8; background: var(--accent); border-color: var(--accent); font-weight: 700; }
+.hud-btn { font-size: 12px; font-weight: 600; border-radius: 999px; padding: 7px 13px; cursor: pointer; border: 1px solid var(--border2); background: transparent; color: var(--text); white-space: nowrap; flex: 0 0 auto; font-family: inherit; }
+.hud-btn.primary { background: var(--accent); color: #FFFDF8; border-color: var(--accent); }
+.world-note { max-width: 1180px; margin: 0 auto; padding: 10px 20px 0; font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--amber); }
+.stage { display: none; position: relative; height: calc(100svh - var(--chrome-h, 110px)); min-height: 540px; background: var(--bg); overflow: hidden; }
+html.view-world .stage { display: block; }
+#gl { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease 0.15s; }
+#gl.on { opacity: 1; }
+#gl canvas { display: block; touch-action: none; cursor: grab; }
+.holo { position: absolute; background: rgba(255, 253, 248, 0.94); border: 1px solid var(--border); border-radius: 18px; backdrop-filter: blur(10px); box-shadow: var(--shadow-lg); }
+.holo-hero { top: 20px; left: 20px; width: min(460px, calc(100% - 40px)); padding: 22px; }
+.holo-h1 { font-size: clamp(28px, 3.2vw, 40px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.04; }
+.holo-h1 em { font-style: normal; color: var(--accent); }
+.holo-hero .sub { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 12px 0 16px; }
+.holo-proof { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; border-top: 1px solid var(--border); margin-top: 16px; padding-top: 14px; }
+.holo-proof .n { font-weight: 700; font-size: 18px; line-height: 1; }
+.holo-proof .n span { color: var(--accent); }
+.holo-proof .l { color: var(--muted); font-size: 10.5px; line-height: 1.35; margin-top: 4px; }
+.holo-dash { top: 20px; right: 20px; width: 300px; padding: 16px; }
+.holo-dash .metric { margin-bottom: 10px; }
+.holo-dash .metric-top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+.holo-dash .bar { height: 7px; background: #EFE7D6; border-radius: 999px; overflow: hidden; }
+.holo-dash .bar i { display: block; height: 100%; background: var(--sage); }
+.holo-dash .bar.amber i { background: var(--amber); }
+.zonepanel { left: 20px; bottom: 20px; width: min(600px, calc(100% - 40px)); padding: 18px 20px; max-height: 44%; overflow: auto; }
+.zonepanel .zk { font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: 0.12em; color: var(--accent); text-transform: uppercase; }
+.zonepanel h3 { font-size: 20px; line-height: 1.2; margin: 6px 0 0; }
+.zonepanel p { color: var(--muted); font-size: 13.5px; line-height: 1.55; margin: 8px 0 0; }
+.zonepanel .zstats { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--accent); }
+.zonepanel .zactions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.stage-hint { position: absolute; right: 20px; bottom: 20px; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted); background: rgba(255, 253, 248, 0.88); border: 1px solid var(--border); border-radius: 999px; padding: 7px 12px; pointer-events: none; }
+.err-overlay { position: absolute; inset: auto 20px 20px auto; max-width: 340px; background: #FDF0E9; border: 1px solid rgba(180, 85, 45, 0.45); color: #7A3418; border-radius: 12px; padding: 12px 14px; font-size: 13px; display: none; z-index: 5; }
+.holo-close { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--border2); background: rgba(28, 25, 23, 0.04); color: var(--muted); font-size: 17px; cursor: pointer; z-index: 2; }
+.stage.hero-off .holo-hero, .stage.hero-off .holo-dash { display: none; }
+@media (max-width: 1080px) { .holo-dash { display: none; } }
+@media (max-width: 720px) {
+  .f-title span, .f-links, .holo-hero .sub, .holo-proof, .stage-hint { display: none; }
+  .holo-h1 { font-size: 22px; margin-bottom: 12px; }
+}
+</style>

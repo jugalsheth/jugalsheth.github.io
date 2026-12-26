@@ -90,6 +90,14 @@ const CARDS = [
     badge: 'jugalsheth.com/resume/',
     stat: 'Printable editorial PDF',
   },
+  {
+    file: 'factory.png',
+    kicker: 'SPATIAL 3D MODE · WEBGL',
+    title: 'The Data Factory (3D)',
+    subtitle: 'Interactive 3D spatial walkthrough of production pipelines, ERP reconciliation, and silent failure beacons.',
+    badge: 'jugalsheth.com/factory/',
+    stat: '10 interactive zones',
+  },
 ];
 
 function cardElement(card) {
