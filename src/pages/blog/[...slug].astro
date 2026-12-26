@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import EditorialLayout from '../../layouts/EditorialLayout.astro';
+import RelatedReading from '../../components/RelatedReading.astro';
 import DeltaSubscribe from '../../components/DeltaSubscribe.astro';
 import { SITE } from '../../data/site';
 
@@ -26,18 +27,35 @@ function formatDate(iso: string) {
 }
 
 const canonicalPath = `/blog/${post.id}/`;
-const articleSchema = {
+const ogImagePath = post.data.ogImage || `/og/blog-${post.id}.png`;
+const ogImageUrl = new URL(ogImagePath, SITE.url).toString();
+const wordCount = (post.body || '').trim().split(/\s+/).filter(Boolean).length;
+
+const blogPostingSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Article',
+  '@type': 'BlogPosting',
   headline: post.data.title,
   description: post.data.description,
-  image: SITE.ogImage,
+  image: {
+    '@type': 'ImageObject',
+    url: ogImageUrl,
+    width: 1200,
+    height: 630,
+  },
+  wordCount,
+  keywords: post.data.keywords.join(', '),
   author: { '@type': 'Person', name: SITE.name, url: `${SITE.url}/` },
   datePublished: post.data.publishedAt,
   dateModified: post.data.updatedAt || post.data.publishedAt,
   mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE.url}${canonicalPath}` },
   publisher: { '@type': 'Person', name: SITE.name, url: `${SITE.url}/` },
 };
+
+const breadcrumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Blog', path: '/blog/' },
+  { name: post.data.title, path: canonicalPath },
+];
 ---
 
 <EditorialLayout
@@ -46,9 +64,13 @@ const articleSchema = {
   ogTitle={post.data.title}
   ogDescription={post.data.ogDescription || post.data.description}
   ogType="article"
+  ogImage={ogImagePath}
+  ogImageAlt={`${post.data.title} — ${SITE.name}`}
   canonicalPath={canonicalPath}
   publishedTime={post.data.publishedAt}
-  jsonLd={articleSchema}
+  modifiedTime={post.data.updatedAt || post.data.publishedAt}
+  breadcrumbs={breadcrumbs}
+  jsonLd={blogPostingSchema}
 >
   <article>
     <div class="kicker">{post.data.kicker}</div>
@@ -59,5 +81,6 @@ const articleSchema = {
     <Content />
   </article>
 
+  <RelatedReading currentPath={canonicalPath} />
   <DeltaSubscribe />
 </EditorialLayout>

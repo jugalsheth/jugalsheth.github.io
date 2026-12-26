@@ -1,6 +1,11 @@
 ---
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/inter';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/700.css';
 import '../styles/tokens.css';
-import { SITE, personSchema, websiteSchema } from '../data/site';
+import { SITE, profilePageSchema, websiteSchema } from '../data/site';
 import CommandPalette from '../components/CommandPalette.astro';
 import StatusDrawer from '../components/StatusDrawer.astro';
 
@@ -11,8 +16,10 @@ interface Props {
   ogDescription?: string;
   ogType?: 'website' | 'article';
   ogImage?: string;
+  ogImageAlt?: string;
   canonicalPath?: string;
   publishedTime?: string;
+  modifiedTime?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   bodyClass?: string;
 }
@@ -24,18 +31,21 @@ const {
   ogDescription = description,
   ogType = 'website',
   ogImage = SITE.ogImage,
+  ogImageAlt = `${title} — ${SITE.name}`,
   canonicalPath = Astro.url.pathname,
   publishedTime,
+  modifiedTime,
   jsonLd,
   bodyClass = '',
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, SITE.url).toString();
+const resolvedOgImage = ogImage.startsWith('http') ? ogImage : new URL(ogImage, SITE.url).toString();
 const schemas = jsonLd
   ? Array.isArray(jsonLd)
     ? jsonLd
     : [jsonLd]
-  : [personSchema(), websiteSchema()];
+  : [profilePageSchema(), websiteSchema()];
 ---
 
 <!doctype html>
@@ -44,6 +54,8 @@ const schemas = jsonLd
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#F6F1E7" />
+    <meta name="author" content={SITE.name} />
     <slot name="head-pre" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title="Jugal Sheth — Blog RSS" href="/feed.xml" />
@@ -56,16 +68,19 @@ const schemas = jsonLd
     <meta property="og:description" content={ogDescription} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content={`${SITE.name} — ${SITE.brand}`} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={resolvedOgImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
     {ogType === 'article' && <meta property="article:author" content={SITE.name} />}
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={ogTitle} />
     <meta name="twitter:description" content={ogDescription} />
-    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image" content={resolvedOgImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     {schemas.map((schema) => (
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
@@ -80,12 +95,6 @@ const schemas = jsonLd
       gtag('config', gaId);
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
     <slot name="head" />
   </head>
   <body class={bodyClass}>

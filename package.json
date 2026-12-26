@@ -5,7 +5,8 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/self-audit.mjs",
+    "build": "node scripts/generate-og.mjs && astro build && node scripts/self-audit.mjs",
+    "og": "node scripts/generate-og.mjs",
     "preview": "astro preview",
     "sync:lab": "node scripts/sync-lab.mjs",
     "audit": "node scripts/self-audit.mjs",
@@ -14,10 +15,15 @@
   "dependencies": {
     "@astrojs/mdx": "^4.3.0",
     "@astrojs/sitemap": "^3.4.0",
+    "@fontsource-variable/fraunces": "^6.0.0",
+    "@fontsource-variable/inter": "^6.0.0",
+    "@fontsource/jetbrains-mono": "^6.0.0",
     "astro": "^5.10.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
+    "@resvg/resvg-js": "^2.6.2",
+    "satori": "^0.67.1",
     "typescript": "^5.8.0"
   }
 }

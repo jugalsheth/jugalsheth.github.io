@@ -7,7 +7,13 @@ import lab from '../../data/lab.json';
 <EditorialLayout
   title={`Resume — ${SITE.name}`}
   description="Resume of Jugal Sheth — Senior AI Data Engineer in New York City specializing in Snowflake, Cortex, AWS, production CDC, and AI reliability."
+  ogImage="/og/resume.png"
+  ogImageAlt="Resume of Jugal Sheth — Senior AI Data Engineer in NYC"
   canonicalPath="/resume/"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Resume', path: '/resume/' },
+  ]}
   maxWidth="820px"
 >
   <div class="res-bar">

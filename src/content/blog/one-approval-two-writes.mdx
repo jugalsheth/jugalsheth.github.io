@@ -7,6 +7,8 @@ publishedAt: "2026-11-09"
 updatedAt: "2026-12-26"
 readingTime: "6 min read"
 summary: "An approver clicked approve once. The system triggered the write function twice. A 90-day audit found about one in four approved requisitions triggered the ERP write twice — because a deduplication ID built from the current time deduplicates nothing, and the worker had no gate before the write."
+keywords: ["idempotency", "FIFO queue deduplication", "atomic claim", "ERP integration", "data engineering", "Green Jobs Lie"]
+ogImage: "/og/blog-one-approval-two-writes.png"
 featured: true
 ---
 
@@ -59,6 +61,20 @@ Four changes, in the order that matters.
 **3. A pre-create check in the worker.** Before any write, the worker looks up the warehouse record for the requisition. If a purchase order already exists, it skips. If one is already in progress, it waits and rechecks once. The gate sits before the external call, not after it. A check after the write is a report. A check before the write is a safeguard.
 
 **4. An atomic claim before the write.** The worker marks the requisition in-progress in a single atomic step before calling the ERP, so two overlapping runs can't both slip through the gap between checking and writing. And every log line now carries a correlation ID, with retry attempts logged at the point they happen — so the next incident can be reconstructed from the logs instead of from memory.
+
+```ts
+// BEFORE: timestamp dedupe ID = unique every call (dedupes nothing)
+const dedupeId = `${requisitionId}-${Date.now()}`;
+
+// AFTER: deterministic business key + atomic claim gate in the worker
+const dedupeId = `po-create:${requisitionId}`;
+
+const claimed = await db.claimIfIdle(requisitionId, { correlationId });
+if (!claimed) {
+  return { status: 'skipped_already_claimed_or_created' };
+}
+await createPurchaseOrderInErp(requisitionId, { correlationId });
+```
 
 ## What it bought — and what it didn't prove yet
 

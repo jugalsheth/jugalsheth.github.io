@@ -4,9 +4,11 @@ description: "Every job was green. Every pipeline run succeeded. And about 15% o
 ogDescription: "A green pipeline is not proof the data is right. When your query joins two systems on an ID, the rows that don't match don't raise an error. They just vanish."
 kicker: "Production lessons"
 publishedAt: "2026-11-09"
-updatedAt: "2026-11-09"
+updatedAt: "2026-12-26"
 readingTime: "6 min read"
 summary: "Every job was green. Every pipeline run succeeded. And about 15% of the purchase orders waiting for approval were invisible to the people supposed to approve them — because an INNER JOIN on a cross-system ID silently drops the rows that don't match."
+keywords: ["Snowflake", "INNER JOIN silent row drop", "data quality", "parity checks", "Green Jobs Lie", "SQL LEFT JOIN"]
+ogImage: "/og/blog-approval-queue-lying.png"
 featured: true
 ---
 
@@ -55,6 +57,24 @@ The fix was four small changes to the same query, plus a rebuild of the sync tha
 **4. An explicit deleted filter.** Deleted requisitions had been appearing in queues because nothing filtered them out. `IS_DELETED = false` on every queue query.
 
 The sync got the same treatment: extraction that handles both formats, validation that rejects a company name that can't plausibly be an identifier, and three tiers of fuzzy matching — exact, boundary-aware, then contains — with the match type recorded on every row, so you can see *how* a record matched, not just *that* it did.
+
+```sql
+-- BEFORE: silently drops orders whenever job_code formatting drifts across systems
+SELECT po.order_id, ref.approver_email
+FROM purchase_orders po
+INNER JOIN job_reference ref
+  ON po.job_code = ref.job_code;
+
+-- AFTER: preserve every order, match across pipe boundaries, degrade via COALESCE
+SELECT
+  po.order_id,
+  COALESCE(ref.approver_email, po.fallback_approver_email) AS approver_email
+FROM purchase_orders po
+LEFT JOIN job_reference ref
+  ON  po.job_code = ref.job_code
+   OR SPLIT_PART(ref.job_code, ' | ', 1) = po.job_code
+WHERE po.is_deleted = FALSE;
+```
 
 ## What it cost, and what it bought
 
