@@ -37,6 +37,7 @@ const requiredFiles = [
   'blog/one-approval-two-writes/index.html',
   'green-jobs-lie/index.html',
   'resume/index.html',
+  'factory/index.html',
   '404.html',
   'feed.xml',
   'llms.txt',
@@ -50,6 +51,7 @@ const requiredFiles = [
   'google136376df68b3b9be.html',
   'assets/three.min.js',
   'assets/factory3d.js',
+  'assets/conduit-webgl.js',
 ];
 
 const missing = requiredFiles.filter((f) => !fs.existsSync(path.join(DIST, f)));
