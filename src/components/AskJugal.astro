@@ -1,0 +1,128 @@
+---
+---
+<section id="ask" class="section">
+  <div class="sec-head reveal">
+    <div class="eyebrow">04 // Ask Jugal — grounded over the corpus</div>
+    <h2 style="margin-top:10px">Ask the work,<br />not the résumé.</h2>
+    <p>Answers are matched from real writing, open-source labs, and career docs. If there's no evidence, it abstains — it doesn't invent.</p>
+  </div>
+  <div class="chat-wrap">
+    <div class="chat-panel reveal">
+      <div class="mono" style="font-size:11px;letter-spacing:.1em;color:var(--muted)">SUGGESTED QUESTIONS</div>
+      <div class="chips">
+        <button type="button" class="chip" data-q="What do you build?">What do you build?</button>
+        <button type="button" class="chip" data-q="How do you catch silent failures?">How do you catch silent failures?</button>
+        <button type="button" class="chip" data-q="Tell me about production-ai-lab and agency-in-a-box">Open-source labs?</button>
+        <button type="button" class="chip" data-q="What is production-ready AI?">What is production-ready AI?</button>
+        <button type="button" class="chip" data-q="What is THE DELTA?">THE DELTA newsletter?</button>
+        <button type="button" class="chip" data-q="What is your stack?">Your stack?</button>
+      </div>
+      <div style="margin-top:20px;background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:14px">
+        <div class="mono" style="font-size:11px;color:var(--lime)">HOW THIS WORKS</div>
+        <p style="color:var(--muted);font-size:13px;margin:8px 0 0">
+          Deterministic retrieval over a curated corpus of public writing, career proofs, and open-source repos. Citations link directly to the proof. No model call, no hallucinated biography.
+        </p>
+      </div>
+    </div>
+    <div class="chat-panel reveal">
+      <div class="chat-log" id="chatLog" aria-live="polite">
+        <div class="msg bot">
+          Hey — I'm the corpus version of Jugal. Ask me what I build, how I catch silent failures, about my weekly <code>production-ai-lab</code> proofs, or what “production-ready” actually means.
+          <span class="cite">[system]</span>
+        </div>
+      </div>
+      <div class="chat-input">
+        <input id="chatInput" placeholder="Ask about systems, failures, labs, or THE DELTA…" aria-label="Ask a question about Jugal's work" />
+        <button type="button" class="btn btn-lime" id="chatSend">Ask →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+(function () {
+  var corpus = [
+    {
+      keys: ['lab', 'open source', 'open-source', 'agency', 'snowflake dependency', 'shellbench', 'evalspec', 'raven'],
+      ans: 'Two active open-source flagships: (1) <a href="/lab/">production-ai-lab</a> — 6 consecutive weekly proofs (Snowflake dependency extractor &amp; blast-radius graph, unused-procedure detection, ShellBench mini, EvalSpec mini, raven-audit mini). (2) <a href="https://github.com/jugalsheth/agency-in-a-box" target="_blank" rel="noreferrer">agency-in-a-box</a> — MIT-licensed AI content harness with 305 tests and a $0 zero-clone <code>uvx</code> demo. <span class="cite">[open-source lab]</span>',
+    },
+    {
+      keys: ['delta', 'newsletter', 'blog', 'write', 'writing', 'article'],
+      ans: 'I write <strong>THE DELTA</strong> (daily data engineering lessons, 5 short sections) and deep production post-mortems on the <a href="/blog/">Blog</a> — including <em>The Approval Queue Was Lying</em> and <em>One Approval, Two Writes</em> — plus my thesis essay <a href="/green-jobs-lie/">Green Jobs Lie</a>. <span class="cite">[blog + THE DELTA]</span>',
+    },
+    {
+      keys: ['build', 'what do you do', 'work', 'role', 'job', 'resume'],
+      ans: 'I build production data and AI systems — pipelines, agents, and the reconciliation layers that keep them honest. Flagship pattern: a solo-built procurement platform (53,400+ lines, 77 routes, $0 variance vs ERP across 8 subsidiaries) and a sub-minute CDC pipeline (0 errors across ~20k invocations, under $15/mo). See the <a href="/resume/">Resume</a> for the full breakdown. <span class="cite">[career proofs]</span>',
+    },
+    {
+      keys: ['silent', 'failure', 'catch', 'green', 'lie', 'bug'],
+      ans: 'I monitor what should be there, not just what arrived: parity checks, field-population monitoring, and dollar-total reconciliation. That\'s how you catch an INNER JOIN eating 280 expense reports or a queue hiding 15% of pending POs while every dashboard is green. Read <a href="/green-jobs-lie/">Green Jobs Lie</a>. <span class="cite">[green-jobs-lie]</span>',
+    },
+    {
+      keys: ['production-ready', 'production ready', 'ready', 'metrics', '5 metrics', 'five'],
+      ans: 'Production-ready means five numbers stay healthy at once: p95 latency (&lt;800ms), cost per request (&lt;$0.05), task success rate (≥90%), fallback rate (&lt;10%), and user correction rate (&lt;5%). Try the <a href="#assess">5-metrics self-assessment</a> below. <span class="cite">[reel #09]</span>',
+    },
+    {
+      keys: ['procurement', 'platform', 'flagship'],
+      ans: 'A procurement platform built solo — Next.js + AWS Amplify + Snowflake + ERP integration (53,400+ lines, 77 API routes, 7+ integrations). Principle it taught me: if it can\'t be reconciled to the ledger, it isn\'t done ($0 variance across 8 subsidiaries). <span class="cite">[career proofs]</span>',
+    },
+    {
+      keys: ['stack', 'tech', 'tools', 'snowflake', 'cortex', 'aws', 'cursor'],
+      ans: 'Snowflake + Cortex where the data already lives, AWS (Amplify, Glue, Lambda), Python, TypeScript, dbt, Kafka/PySpark — plus Cursor (1.96× measured team rollout multiplier) and Claude Code with strict human review. <span class="cite">[stack]</span>',
+    },
+    {
+      keys: ['join', 'expense', '280', 'pagination', '5600', 'email', '952', 'headcount'],
+      ans: 'Four real incidents: (1) exact count of 5,600 exposed a 28×200 pagination cap; (2) 952 emails to 242 people proved claim-before-send; (3) an INNER JOIN ate 280 expense reports ($181M+ falsely flagged, 280/280 recovered); (4) bi-temporal headcount at 3.5M daily rows rewritten from 6 min to &lt;30s. <span class="cite">[incident yard]</span>',
+    },
+    {
+      keys: ['speaking', 'talk', 'judge', 'linkedin', 'reel', 'content', 'press'],
+      ans: 'I speak in NYC on <em>Green Jobs Lie</em> and <em>The Test Your dbt Project Is Missing</em>, publish reels at <a href="https://www.instagram.com/jugal.builds/" target="_blank" rel="noreferrer">@jugal.builds</a>, and was quoted in TradingView / OnInvest on AI eval-awareness. See <a href="/featured/">Featured</a>. <span class="cite">[featured]</span>',
+    },
+  ];
+
+  var chatLog = document.getElementById('chatLog');
+  var chatInput = document.getElementById('chatInput');
+  var chatSend = document.getElementById('chatSend');
+  if (!chatLog || !chatInput || !chatSend) return;
+
+  function addUserMsg(text) {
+    var d = document.createElement('div');
+    d.className = 'msg user';
+    d.textContent = text;
+    chatLog.appendChild(d);
+    d.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function addBotMsg(html) {
+    var d = document.createElement('div');
+    d.className = 'msg bot';
+    d.innerHTML = html;
+    chatLog.appendChild(d);
+    d.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function answer(q) {
+    var low = q.toLowerCase();
+    for (var i = 0; i < corpus.length; i++) {
+      if (corpus[i].keys.some(function (k) { return low.includes(k); })) {
+        return corpus[i].ans;
+      }
+    }
+    return 'I don\'t have evidence for that in the corpus — so I won\'t invent an answer. Try asking about what I build, silent failures, open-source labs, THE DELTA, or the 5 metrics. <span class="cite">[abstention gate]</span>';
+  }
+
+  function sendChat(q) {
+    var text = (q || chatInput.value).trim();
+    if (!text) return;
+    addUserMsg(text);
+    chatInput.value = '';
+    setTimeout(function () { addBotMsg(answer(text)); }, 220);
+  }
+
+  chatSend.addEventListener('click', function () { sendChat(); });
+  chatInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') sendChat(); });
+  document.querySelectorAll('.chip').forEach(function (c) {
+    c.addEventListener('click', function () { sendChat(c.dataset.q || ''); });
+  });
+})();
+</script>

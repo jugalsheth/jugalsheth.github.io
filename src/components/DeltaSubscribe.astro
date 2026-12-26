@@ -1,0 +1,58 @@
+---
+import { SITE } from '../data/site';
+
+interface Props {
+  heading?: string;
+  blurb?: string;
+}
+
+const {
+  heading = 'Read THE DELTA — one real data engineering lesson, every day.',
+  blurb = 'Five short sections: what to build, what the signal is, how the machine works, where it maps, and one wildcard. Signed J.S.',
+} = Astro.props;
+---
+
+<aside class="delta-box" aria-label="THE DELTA newsletter">
+  <div class="mono delta-kicker">THE DELTA · DAILY NEWSLETTER</div>
+  <h3 class="display delta-title">{heading}</h3>
+  <p class="delta-blurb">{blurb}</p>
+  <div class="delta-actions">
+    <a class="btn btn-lime" href={SITE.links.deltaSubscribe} target="_blank" rel="noreferrer">
+      Subscribe free →
+    </a>
+    <a class="btn btn-ghost" href={SITE.links.deltaArchive} target="_blank" rel="noreferrer">
+      Browse past issues ↗
+    </a>
+  </div>
+</aside>
+
+<style>
+.delta-box {
+  margin-top: 36px;
+  padding: 22px;
+  border-radius: 16px;
+  background: var(--panel);
+  border: 1px solid var(--border2);
+  box-shadow: var(--shadow);
+}
+.delta-kicker {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+.delta-title {
+  font-size: 22px;
+  line-height: 1.2;
+  margin: 8px 0 8px;
+}
+.delta-blurb {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+.delta-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+</style>

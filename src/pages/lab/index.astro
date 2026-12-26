@@ -1,0 +1,186 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+import DeltaSubscribe from '../../components/DeltaSubscribe.astro';
+import { SITE } from '../../data/site';
+import lab from '../../data/lab.json';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `Compounding Lab — ${SITE.name}`,
+  description:
+    'Open-source production AI and data engineering proofs shipped weekly: production-ai-lab (Snowflake Dependency Mapper, ShellBench mini, EvalSpec mini, raven-audit mini) and agency-in-a-box.',
+  url: `${SITE.url}/lab/`,
+  author: { '@type': 'Person', name: SITE.name, url: `${SITE.url}/` },
+};
+---
+
+<EditorialLayout
+  title={`Compounding Lab — ${SITE.name}`}
+  description="Open-source production AI and data engineering proofs shipped weekly: Snowflake dependency mapper, ShellBench mini, EvalSpec mini, raven-audit mini, and agency-in-a-box."
+  canonicalPath="/lab/"
+  jsonLd={schema}
+  maxWidth="860px"
+>
+  <div class="kicker">Open source · Weekly proof</div>
+  <h1>The Compounding Lab.</h1>
+  <p class="lede">
+    One small proof a week. Each module reproduces or hardens real AI and data engineering work through a production lens — parity checks, evals, cost, and failure modes.
+  </p>
+
+  <section class="flagship-oss" aria-label="Featured open-source project">
+    <div class="oss-head">
+      <div>
+        <div class="kicker">Flagship Open-Source Harness · {lab.agencyInABox.license} · {lab.agencyInABox.release}</div>
+        <h2 style="margin:6px 0 6px">{lab.agencyInABox.name}</h2>
+      </div>
+      <span class="pill">{lab.agencyInABox.tests} TESTS PASSING</span>
+    </div>
+    <p>{lab.agencyInABox.tagline}</p>
+    <div class="cmd-strip">
+      <code id="uvxCode">{lab.agencyInABox.zeroCloneCmd}</code>
+      <button type="button" class="btn btn-lime cmd-copy" id="copyUvxBtn">Copy $0 demo</button>
+    </div>
+    <p class="meta" style="margin:10px 0 0">
+      No API keys, no clone, $0 spent — runs a complete gated pack locally.
+      <a href={lab.agencyInABox.repoUrl} target="_blank" rel="noreferrer">Inspect on GitHub ↗</a>
+    </p>
+  </section>
+
+  <h2>Weekly Proofs — {lab.productionAiLab.name}</h2>
+  <p class="meta">
+    Arc: <strong>{lab.productionAiLab.quarter}</strong> &nbsp;·&nbsp;
+    Next up: <strong>{lab.productionAiLab.nextUp}</strong> &nbsp;·&nbsp;
+    <a href={lab.productionAiLab.repoUrl} target="_blank" rel="noreferrer">View full repo ↗</a>
+  </p>
+
+  <div class="lab-list">
+    {lab.productionAiLab.weeks.map((item) => (
+      <article class="lab-card">
+        <div class="lab-top">
+          <span class="mono lab-week">{item.week}</span>
+          <span class="pill">PARITY {item.parity}</span>
+        </div>
+        <h3>
+          <a href={item.url} target="_blank" rel="noreferrer">{item.title} ↗</a>
+        </h3>
+        <p>{item.proof}</p>
+      </article>
+    ))}
+  </div>
+
+  <p class="meta" style="margin-top:20px">
+    Data auto-synced from <code>jugalsheth/production-ai-lab</code> and <code>jugalsheth/agency-in-a-box</code> via GitHub Actions.
+  </p>
+
+  <DeltaSubscribe />
+</EditorialLayout>
+
+<script is:inline>
+(function () {
+  var btn = document.getElementById('copyUvxBtn');
+  var code = document.getElementById('uvxCode');
+  if (!btn || !code) return;
+  btn.addEventListener('click', function () {
+    var txt = code.textContent || '';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).catch(function () {});
+    }
+    var orig = btn.textContent;
+    btn.textContent = 'Copied ✓';
+    setTimeout(function () { btn.textContent = orig; }, 1800);
+  });
+})();
+</script>
+
+<style>
+.flagship-oss {
+  margin: 24px 0 36px;
+  padding: 22px;
+  background: var(--panel);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+.oss-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cmd-strip {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.cmd-strip code {
+  flex: 1;
+  min-width: 220px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: 12.5px;
+  color: var(--ink);
+  word-break: break-all;
+}
+.cmd-copy {
+  padding: 8px 14px;
+  font-size: 13px;
+}
+.lab-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 16px;
+}
+.lab-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+.lab-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.lab-week {
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.lab-card h3 {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 20px;
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+.lab-card h3 a {
+  color: var(--ink);
+}
+.lab-card h3 a:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+.lab-card p {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.6;
+}
+@media (max-width: 680px) {
+  .lab-list {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
