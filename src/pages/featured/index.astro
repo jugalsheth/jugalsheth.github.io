@@ -32,7 +32,13 @@ const schema = {
   title={`Featured — ${SITE.name}`}
   description="The work that proves the point: Green Jobs Lie, production-ai-lab, agency-in-a-box, a production CDC pipeline, the blog, THE DELTA, and press. Everything here is public, and every claim is tied to something you can read or run."
   ogDescription="The work that proves the point: Green Jobs Lie, open-source labs, a production CDC pipeline, the blog, THE DELTA, and press."
+  ogImage="/og/featured.png"
+  ogImageAlt="Featured work and public proof by Jugal Sheth"
   canonicalPath="/featured/"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Featured', path: '/featured/' },
+  ]}
   jsonLd={schema}
 >
   <h1>Featured</h1>

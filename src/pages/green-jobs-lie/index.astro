@@ -1,15 +1,23 @@
 ---
 import EditorialLayout from '../../layouts/EditorialLayout.astro';
+import RelatedReading from '../../components/RelatedReading.astro';
 import DeltaSubscribe from '../../components/DeltaSubscribe.astro';
 import { SITE } from '../../data/site';
 
+const ogImagePath = '/og/green-jobs-lie.png';
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'Article',
+  '@type': 'BlogPosting',
   headline: 'Green Jobs Lie',
   description:
     'Green jobs lie. A job can succeed while the data is wrong — every dashboard green, every check passed, and the numbers still wrong. What the phrase means, and the four failures that prove it.',
-  image: SITE.ogImage,
+  image: {
+    '@type': 'ImageObject',
+    url: `${SITE.url}${ogImagePath}`,
+    width: 1200,
+    height: 630,
+  },
+  keywords: 'Green Jobs Lie, silent data failure, data parity checks, data engineering, Snowflake',
   author: { '@type': 'Person', name: SITE.name, url: `${SITE.url}/` },
   datePublished: '2026-11-17',
   dateModified: '2026-12-26',
@@ -24,8 +32,15 @@ const schema = {
   ogTitle="Green Jobs Lie"
   ogDescription="A green pipeline is not proof the data is right. Every incident below passed its checks. The dashboards were green. The data was wrong."
   ogType="article"
+  ogImage={ogImagePath}
+  ogImageAlt="Green Jobs Lie — core thesis by Jugal Sheth"
   canonicalPath="/green-jobs-lie/"
   publishedTime="2026-11-17"
+  modifiedTime="2026-12-26"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Green Jobs Lie', path: '/green-jobs-lie/' },
+  ]}
   jsonLd={schema}
 >
   <article>
@@ -91,5 +106,6 @@ const schema = {
     </p>
   </article>
 
+  <RelatedReading currentPath="/green-jobs-lie/" />
   <DeltaSubscribe />
 </EditorialLayout>

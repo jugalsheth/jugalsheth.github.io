@@ -18,7 +18,13 @@ const schema = {
 <EditorialLayout
   title={`Compounding Lab — ${SITE.name}`}
   description="Open-source production AI and data engineering proofs shipped weekly: Snowflake dependency mapper, ShellBench mini, EvalSpec mini, raven-audit mini, and agency-in-a-box."
+  ogImage="/og/lab.png"
+  ogImageAlt="The Compounding Lab — Weekly open-source proofs by Jugal Sheth"
   canonicalPath="/lab/"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Compounding Lab', path: '/lab/' },
+  ]}
   jsonLd={schema}
   maxWidth="860px"
 >

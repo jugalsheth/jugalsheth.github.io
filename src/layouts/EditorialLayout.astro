@@ -1,6 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import { SITE } from '../data/site';
+import { SITE, breadcrumbSchema } from '../data/site';
 
 interface Props {
   title: string;
@@ -8,8 +8,12 @@ interface Props {
   ogTitle?: string;
   ogDescription?: string;
   ogType?: 'website' | 'article';
+  ogImage?: string;
+  ogImageAlt?: string;
   canonicalPath?: string;
   publishedTime?: string;
+  modifiedTime?: string;
+  breadcrumbs?: { name: string; path: string }[];
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   maxWidth?: string;
 }
@@ -20,11 +24,22 @@ const {
   ogTitle,
   ogDescription,
   ogType = 'website',
+  ogImage,
+  ogImageAlt,
   canonicalPath,
   publishedTime,
+  modifiedTime,
+  breadcrumbs,
   jsonLd,
   maxWidth = '720px',
 } = Astro.props;
+
+const baseSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const combinedSchemas = breadcrumbs
+  ? [...baseSchemas, breadcrumbSchema(breadcrumbs)]
+  : baseSchemas.length
+    ? baseSchemas
+    : undefined;
 
 const path = Astro.url.pathname;
 const navLinks = [
@@ -42,9 +57,12 @@ const navLinks = [
   ogTitle={ogTitle}
   ogDescription={ogDescription}
   ogType={ogType}
+  ogImage={ogImage}
+  ogImageAlt={ogImageAlt}
   canonicalPath={canonicalPath}
   publishedTime={publishedTime}
-  jsonLd={jsonLd}
+  modifiedTime={modifiedTime}
+  jsonLd={combinedSchemas}
 >
   <div class="ed-wrap" style={`max-width:${maxWidth}`}>
     <header class="ed-header">
@@ -199,14 +217,14 @@ const navLinks = [
   color: var(--accent);
 }
 .ed-main h1 {
-  font-family: Fraunces, Georgia, serif;
+  font-family: "Fraunces Variable", Fraunces, Georgia, serif;
   font-weight: 600;
   font-size: 42px;
   line-height: 1.08;
   margin: 14px 0 10px;
 }
 .ed-main h2 {
-  font-family: Fraunces, Georgia, serif;
+  font-family: "Fraunces Variable", Fraunces, Georgia, serif;
   font-weight: 600;
   font-size: 26px;
   line-height: 1.2;
@@ -251,6 +269,24 @@ const navLinks = [
   border: 1px solid var(--line);
   border-radius: 4px;
   padding: 1px 5px;
+}
+.ed-main pre {
+  margin: 20px 0 22px;
+  padding: 16px 18px;
+  background: #1C1917;
+  color: #F6F1E7;
+  border-radius: 12px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.65;
+  border: 1px solid var(--border2);
+}
+.ed-main pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
 }
 .ed-main ol,
 .ed-main ul {
