@@ -1,0 +1,212 @@
+---
+---
+<section class="section" id="assess">
+  <div class="sec-head reveal">
+    <div class="eyebrow">05 // 5-metrics self-assessment</div>
+    <h2 style="margin-top:10px">Is your agent<br />production-ready?</h2>
+    <p>Slide to your real numbers. The verdict names the first thing to fix — because “almost ready” is how incidents happen.</p>
+  </div>
+  <div class="assess">
+    <div class="card reveal">
+      <div class="slider-row">
+        <label for="s1">p95 latency <output id="o1" for="s1">412ms</output></label>
+        <input type="range" id="s1" min="50" max="3000" value="412" />
+        <div class="slider-scale"><span>50ms</span><span>target &lt; 800ms</span><span>3000ms</span></div>
+      </div>
+      <div class="slider-row">
+        <label for="s2">Cost per request <output id="o2" for="s2">$0.018</output></label>
+        <input type="range" id="s2" min="1" max="200" value="18" />
+        <div class="slider-scale"><span>$0.001</span><span>target &lt; $0.05</span><span>$0.20</span></div>
+      </div>
+      <div class="slider-row">
+        <label for="s3">Task success rate <output id="o3" for="s3">94%</output></label>
+        <input type="range" id="s3" min="40" max="100" value="94" />
+        <div class="slider-scale"><span>40%</span><span>target ≥ 90%</span><span>100%</span></div>
+      </div>
+      <div class="slider-row">
+        <label for="s4">Fallback rate <output id="o4" for="s4">3%</output></label>
+        <input type="range" id="s4" min="0" max="40" value="3" />
+        <div class="slider-scale"><span>0%</span><span>target &lt; 10%</span><span>40%</span></div>
+      </div>
+      <div class="slider-row" style="margin-bottom:4px">
+        <label for="s5">User correction rate <output id="o5" for="s5">2%</output></label>
+        <input type="range" id="s5" min="0" max="30" value="2" />
+        <div class="slider-scale"><span>0%</span><span>target &lt; 5%</span><span>30%</span></div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="display:flex;flex-direction:column">
+      <div class="mono" style="font-size:11px;letter-spacing:.1em;color:var(--muted)">YOUR VERDICT</div>
+      <div class="score-big" id="assessScore" style="margin-top:10px">100<span style="font-size:22px;color:var(--muted)">/100</span></div>
+      <div class="display" style="font-weight:700;font-size:22px;margin-top:8px" id="assessVerdict">Production-ready ✓</div>
+      <p style="color:var(--muted);font-size:14px" id="assessDetail">
+        All five metrics are inside production thresholds. Keep monitoring — readiness is a habit, not a launch.
+      </p>
+      <div style="background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:12px;margin-top:auto">
+        <div class="mono" style="font-size:11px;color:var(--muted)">SHAREABLE RESULT</div>
+        <div style="font-size:13px;margin-top:6px" id="shareText">My agent scored 100/100 on Jugal's 5-metrics check — production-ready.</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px">
+          <button type="button" class="btn btn-ghost" id="copyResult" style="padding:8px 12px;font-size:13px">Copy result</button>
+          <button type="button" class="btn btn-lime" id="downloadCard" style="padding:8px 12px;font-size:13px">Download PNG card</button>
+          <span id="copyDone" style="font-size:12px;color:var(--sage);font-weight:600"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+(function () {
+  var s = [1, 2, 3, 4, 5].map(function (i) { return document.getElementById('s' + i); });
+  var o = [1, 2, 3, 4, 5].map(function (i) { return document.getElementById('o' + i); });
+  if (s.some(function (x) { return !x; }) || o.some(function (x) { return !x; })) return;
+
+  var lastState = { score: 100, verdict: 'Production-ready ✓', lat: 412, cost: 18, succ: 94, fall: 3, corr: 2 };
+
+  function applyQueryParams() {
+    try {
+      var p = new URLSearchParams(window.location.search);
+      [['lat', 0], ['cost', 1], ['succ', 2], ['fall', 3], ['corr', 4]].forEach(function (pair) {
+        var v = p.get(pair[0]);
+        if (v !== null && !isNaN(+v)) s[pair[1]].value = String(+v);
+      });
+    } catch (e) {}
+  }
+
+  function assess() {
+    var lat = +s[0].value, cost = +s[1].value, succ = +s[2].value, fall = +s[3].value, corr = +s[4].value;
+    o[0].textContent = lat + 'ms';
+    o[1].textContent = '$' + (cost / 1000).toFixed(3);
+    o[2].textContent = succ + '%';
+    o[3].textContent = fall + '%';
+    o[4].textContent = corr + '%';
+
+    var score = 100;
+    var fixes = [];
+    if (lat > 800) { score -= Math.min(25, Math.round((lat - 800) / 90)); fixes.push('latency — p95 is ' + lat + 'ms, target under 800ms'); }
+    if (cost > 50) { score -= Math.min(20, Math.round((cost - 50) / 7)); fixes.push('cost — $' + (cost / 1000).toFixed(3) + ' per request is above the $0.05 ceiling'); }
+    if (succ < 90) { score -= Math.min(30, (90 - succ)); fixes.push('task success — ' + succ + '% is below the 90% bar'); }
+    if (fall >= 10) { score -= Math.min(15, fall); fixes.push('fallback rate — ' + fall + '% means the primary path is failing too often'); }
+    if (corr >= 5) { score -= Math.min(20, corr * 1.2); fixes.push('user corrections — ' + corr + '% means users are fixing the agent\'s work'); }
+    score = Math.max(5, Math.round(score));
+
+    document.getElementById('assessScore').innerHTML = score + '<span style="font-size:22px;color:var(--muted)">/100</span>';
+    var verdict = document.getElementById('assessVerdict');
+    var detail = document.getElementById('assessDetail');
+    var shareText = document.getElementById('shareText');
+
+    if (fixes.length === 0) {
+      verdict.textContent = 'Production-ready ✓';
+      detail.textContent = 'All five metrics are inside production thresholds. Keep monitoring — readiness is a habit, not a launch.';
+      shareText.textContent = 'My agent scored ' + score + '/100 on Jugal\'s 5-metrics check — production-ready. jugalsheth.com/#assess';
+    } else {
+      verdict.textContent = 'Not yet — fix ' + fixes[0].split(' —')[0] + ' first';
+      detail.textContent = 'First fix: ' + fixes[0] + '. ' + (fixes.length > 1 ? 'Also watching: ' + fixes.slice(1).join('; ') + '.' : 'Fix that one thing and re-check — don\'t launch on hope.');
+      shareText.textContent = 'My agent scored ' + score + '/100 on Jugal\'s 5-metrics check — first fix: ' + fixes[0] + '. jugalsheth.com/#assess';
+    }
+
+    lastState = { score: score, verdict: verdict.textContent, lat: lat, cost: cost, succ: succ, fall: fall, corr: corr };
+  }
+
+  applyQueryParams();
+  s.forEach(function (el) { el.addEventListener('input', assess); });
+  assess();
+
+  var copyBtn = document.getElementById('copyResult');
+  var doneEl = document.getElementById('copyDone');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var t = document.getElementById('shareText').textContent || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).catch(function () {});
+      }
+      if (doneEl) {
+        doneEl.textContent = 'Copied ✓';
+        setTimeout(function () { doneEl.textContent = ''; }, 2000);
+      }
+    });
+  }
+
+  var dlBtn = document.getElementById('downloadCard');
+  if (dlBtn) {
+    dlBtn.addEventListener('click', function () {
+      var c = document.createElement('canvas');
+      c.width = 1200;
+      c.height = 630;
+      var g = c.getContext('2d');
+      if (!g) return;
+
+      g.fillStyle = '#F6F1E7';
+      g.fillRect(0, 0, 1200, 630);
+      g.strokeStyle = 'rgba(231,223,206,0.75)';
+      g.lineWidth = 1;
+      for (var x = 0; x <= 1200; x += 44) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 630); g.stroke(); }
+      for (var y = 0; y <= 630; y += 44) { g.beginPath(); g.moveTo(0, y); g.lineTo(1200, y); g.stroke(); }
+
+      g.fillStyle = '#C96F4A';
+      g.fillRect(0, 0, 1200, 12);
+
+      g.fillStyle = '#C96F4A';
+      g.font = '700 18px "JetBrains Mono", monospace';
+      g.fillText('THE 5-METRICS AI READINESS SCORECARD', 64, 86);
+
+      g.fillStyle = '#1C1917';
+      g.font = '700 112px Georgia, serif';
+      g.fillText(lastState.score + '/100', 64, 218);
+
+      g.fillStyle = lastState.score >= 95 ? '#5F8575' : '#C96F4A';
+      g.font = '700 34px Georgia, serif';
+      g.fillText(lastState.verdict, 64, 278);
+
+      var rows = [
+        ['p95 latency', lastState.lat + 'ms', lastState.lat <= 800],
+        ['Cost / request', '$' + (lastState.cost / 1000).toFixed(3), lastState.cost <= 50],
+        ['Task success', lastState.succ + '%', lastState.succ >= 90],
+        ['Fallback rate', lastState.fall + '%', lastState.fall < 10],
+        ['User correction', lastState.corr + '%', lastState.corr < 5],
+      ];
+
+      g.fillStyle = '#FFFDF8';
+      g.strokeStyle = '#D9CDB2';
+      g.lineWidth = 2;
+      g.fillRect(660, 74, 476, 460);
+      g.strokeRect(660, 74, 476, 460);
+
+      rows.forEach(function (r, idx) {
+        var ry = 148 + idx * 78;
+        g.fillStyle = '#6E675C';
+        g.font = '600 20px "JetBrains Mono", monospace';
+        g.fillText(r[0], 696, ry);
+        g.fillStyle = r[2] ? '#5F8575' : '#B4552D';
+        g.font = '700 24px "JetBrains Mono", monospace';
+        g.fillText(r[1], 990, ry);
+      });
+
+      g.fillStyle = '#1C1917';
+      g.font = '700 24px Inter, sans-serif';
+      g.fillText('jugalsheth.com/#assess', 64, 540);
+      g.fillStyle = '#6E675C';
+      g.font = '500 18px "JetBrains Mono", monospace';
+      g.fillText('Jugal Sheth · Production AI Systems, Not Demos', 64, 574);
+
+      var a = document.createElement('a');
+      a.download = '5-metrics-scorecard-' + lastState.score + '.png';
+      a.href = c.toDataURL('image/png');
+      a.click();
+      if (doneEl) {
+        doneEl.textContent = 'PNG downloaded ✓';
+        setTimeout(function () { doneEl.textContent = ''; }, 2000);
+      }
+    });
+  }
+})();
+</script>
+
+<style>
+.slider-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+}
+</style>

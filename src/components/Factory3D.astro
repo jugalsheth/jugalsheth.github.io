@@ -1,0 +1,115 @@
+---
+---
+<!-- FACTORY HUD -->
+<div class="hud" role="navigation" aria-label="Factory map">
+  <div class="hud-in">
+    <span class="youare">YOU ARE HERE: <b id="youAre">Entrance Plaza</b></span>
+    <div class="zonemap" id="zoneMap">
+      <button type="button" class="zonebtn active" data-zone="entrance">Entrance Plaza</button>
+      <button type="button" class="zonebtn" data-zone="procurement">Procurement Hall</button>
+      <button type="button" class="zonebtn" data-zone="pipeline">The Pipeline</button>
+      <button type="button" class="zonebtn" data-zone="bridge">Migration Bridge</button>
+      <button type="button" class="zonebtn" data-zone="incident">Incident Yard</button>
+      <button type="button" class="zonebtn" data-zone="control">Control Room</button>
+      <button type="button" class="zonebtn" data-zone="kiosk">Assessment Kiosk</button>
+      <button type="button" class="zonebtn" data-zone="stack">Stack Yard</button>
+      <button type="button" class="zonebtn" data-zone="authority">Authority</button>
+      <button type="button" class="zonebtn" data-zone="contact">Contact Gate</button>
+    </div>
+    <button type="button" class="hud-btn" id="tourBtn">▶ TOUR</button>
+    <button type="button" class="hud-btn primary" id="viewToggle">☰ LIST VIEW</button>
+  </div>
+</div>
+<div class="world-note" id="worldNote" hidden></div>
+
+<script is:inline>
+(function () {
+  var root = document.documentElement;
+  function measure() {
+    var header = document.querySelector('header');
+    var hud = document.querySelector('.hud');
+    if (!header || !hud) return 117;
+    return Math.round(header.getBoundingClientRect().height + hud.getBoundingClientRect().height);
+  }
+  function update(fromObserver) {
+    var header = document.querySelector('header');
+    var hud = document.querySelector('.hud');
+    if (header && hud) { hud.style.top = Math.round(header.getBoundingClientRect().height) + 'px'; }
+    var h = measure();
+    var prev = root.style.getPropertyValue('--chrome-h');
+    if (prev !== h + 'px') {
+      root.style.setProperty('--chrome-h', h + 'px');
+      if (fromObserver) { try { window.dispatchEvent(new Event('resize')); } catch (e) {} }
+    }
+  }
+  update(false);
+  window.addEventListener('resize', function () { update(false); }, { passive: true });
+  window.addEventListener('load', function () { update(true); });
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(function () { update(true); });
+    var hEl = document.querySelector('header');
+    var hudEl = document.querySelector('.hud');
+    if (hEl) ro.observe(hEl);
+    if (hudEl) ro.observe(hudEl);
+  }
+})();
+</script>
+
+<!-- THE DATA FACTORY — 3D STAGE -->
+<section class="stage" id="stage" aria-label="The Data Factory — 3D world">
+  <div id="gl" aria-hidden="true"></div>
+
+  <div class="holo holo-hero">
+    <button type="button" class="holo-close" id="heroClose" aria-label="Hide intro panel and explore the world">×</button>
+    <div class="eyebrow">Senior AI Data Engineer — New York City</div>
+    <div class="holo-h1 display" style="margin-top:12px">I build production AI systems. <em>Not demos.</em></div>
+    <p class="sub">
+      Welcome to the Data Factory — the portfolio as a place. Every building is a system I shipped; every amber beacon is a failure that taught me a principle. Fly around, or take the list view.
+    </p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" class="btn btn-lime" id="heroEnter">Enter the factory ↓</button>
+      <button type="button" class="btn btn-ghost" id="heroList">Fast list view</button>
+    </div>
+    <div class="holo-proof">
+      <div><div class="n">53,400<span>+</span></div><div class="l">lines, solo platform build</div></div>
+      <div><div class="n">77</div><div class="l">API routes in one system</div></div>
+      <div><div class="n">$0</div><div class="l">variance vs ERP, 8 subsidiaries</div></div>
+      <div><div class="n">280<span>/280</span></div><div class="l">reports recovered</div></div>
+    </div>
+  </div>
+
+  <div class="holo holo-dash" aria-label="Production-readiness dashboard — the 5-metrics framework">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <span class="mono" style="font-size:10.5px;letter-spacing:.1em">◉ PRODUCTION DASHBOARD</span>
+      <span class="mono" style="font-size:9.5px;color:var(--sage);border:1px solid rgba(95,133,117,.45);padding:3px 7px;border-radius:999px">THE 5-METRICS FRAMEWORK</span>
+    </div>
+    <div class="metric"><div class="metric-top"><span>p95 latency</span><span>412ms</span></div><div class="bar"><i style="width:42%"></i></div></div>
+    <div class="metric"><div class="metric-top"><span>Cost per request</span><span>$0.018</span></div><div class="bar"><i style="width:28%"></i></div></div>
+    <div class="metric"><div class="metric-top"><span>Task success rate</span><span>94.2%</span></div><div class="bar"><i style="width:94%"></i></div></div>
+    <div class="metric"><div class="metric-top"><span>Fallback rate</span><span>3.1%</span></div><div class="bar amber"><i style="width:18%"></i></div></div>
+    <div class="metric"><div class="metric-top"><span>User correction rate</span><span>2.4%</span></div><div class="bar amber"><i style="width:14%"></i></div></div>
+    <div style="border-top:1px solid var(--border);margin-top:12px;padding-top:10px;font-size:12px;display:grid;gap:6px">
+      <div style="display:flex;justify-content:space-between"><span>procurement-agent</span><span class="pill">OPERATIONAL</span></div>
+      <div style="display:flex;justify-content:space-between"><span>cdc-monitor</span><span class="pill">OPERATIONAL</span></div>
+      <div style="display:flex;justify-content:space-between"><span>hr-sync-agent</span><span class="pill">OPERATIONAL</span></div>
+    </div>
+    <div class="mono" style="font-size:10.5px;color:var(--muted);margin-top:10px"><b style="color:var(--sage)">0</b> incidents this week · the 5-metrics framework</div>
+  </div>
+
+  <div class="holo zonepanel" id="zonePanel" aria-live="polite">
+    <div class="zk lime" id="zpKicker">Zone 01 · Start here</div>
+    <h3 id="zpTitle">Entrance Plaza</h3>
+    <p id="zpBody">
+      This is a portfolio you walk through. The big hall on your left is the flagship build. The glowing river is a live CDC pipeline. The amber beacons are incidents — click one. Use the map above, arrow keys, or take the tour.
+    </p>
+    <div class="zstats" id="zpStats"></div>
+    <div class="zactions" id="zpActions">
+      <button type="button" class="btn btn-lime" data-fly="procurement" style="padding:9px 14px;font-size:13px">Fly to Procurement Hall →</button>
+    </div>
+  </div>
+
+  <div class="stage-hint">drag to orbit · scroll to zoom · ← → switch zones · click a building or beacon</div>
+  <div class="err-overlay" id="glError"></div>
+</section>
+
+<script is:inline defer src="/assets/factory3d.js"></script>

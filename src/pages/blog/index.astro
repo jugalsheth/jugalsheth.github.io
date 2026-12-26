@@ -1,0 +1,89 @@
+---
+import { getCollection } from 'astro:content';
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+import DeltaSubscribe from '../../components/DeltaSubscribe.astro';
+import { SITE } from '../../data/site';
+
+const posts = (await getCollection('blog')).sort((a, b) =>
+  b.data.publishedAt.localeCompare(a.data.publishedAt)
+);
+
+function formatDate(iso: string) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
+const blogSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: `Blog — ${SITE.name} | ${SITE.brand}`,
+  description:
+    'Practical lessons from production data systems — what breaks, why it breaks, and how to check your own.',
+  url: `${SITE.url}/blog/`,
+  author: { '@type': 'Person', name: SITE.name, url: `${SITE.url}/` },
+};
+---
+
+<EditorialLayout
+  title={`Blog — ${SITE.name} | ${SITE.brand}`}
+  description="Practical lessons from production data systems — what breaks, why it breaks, and how to check your own. Written by Jugal Sheth, Senior AI Data Engineer in New York City."
+  ogDescription="Practical lessons from production data systems — what breaks, why it breaks, and how to check your own."
+  canonicalPath="/blog/"
+  jsonLd={blogSchema}
+>
+  <h1>Blog</h1>
+  <p class="lede">
+    Practical lessons from production data systems — what breaks, why it breaks, and how to check your own.
+  </p>
+  <hr />
+
+  {posts.map((post) => (
+    <article class="post-card">
+      <div class="kicker">{post.data.kicker}</div>
+      <h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
+      <p class="meta">{formatDate(post.data.publishedAt)} &nbsp;·&nbsp; {post.data.readingTime}</p>
+      <p class="summary">{post.data.summary}</p>
+      <p><a class="readmore" href={`/blog/${post.id}/`}>Read the article →</a></p>
+    </article>
+  ))}
+
+  <article class="post-card">
+    <div class="kicker">The idea</div>
+    <h2><a href="/green-jobs-lie/">Green Jobs Lie</a></h2>
+    <p class="meta">Nov 17, 2026</p>
+    <p class="summary">
+      A job can succeed while the data is wrong. Every dashboard green, every check passed — and the numbers still wrong. What the phrase means, and the four failures that prove it.
+    </p>
+    <p><a class="readmore" href="/green-jobs-lie/">Read the idea →</a></p>
+  </article>
+
+  <DeltaSubscribe />
+</EditorialLayout>
+
+<style>
+.post-card {
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+.post-card:first-of-type {
+  border-top: 0;
+  padding-top: 6px;
+}
+.post-card h2 {
+  margin: 8px 0 6px;
+  font-size: 28px;
+}
+.summary {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+.readmore {
+  font-size: 14px;
+  font-weight: 600;
+}
+</style>

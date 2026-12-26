@@ -1,0 +1,225 @@
+---
+---
+<div class="status-backdrop" id="statusBackdrop" hidden>
+  <aside class="status-drawer" role="dialog" aria-modal="true" aria-label="Site parity and telemetry audit">
+    <div class="sd-head">
+      <div>
+        <div class="mono sd-kicker">SELF-AUDITING PORTFOLIO · PARITY TELEMETRY</div>
+        <h2 class="display sd-title">Green Jobs Lie — Proof Behind This Badge</h2>
+      </div>
+      <button type="button" class="sd-close" id="statusClose" aria-label="Close telemetry drawer">×</button>
+    </div>
+
+    <div class="sd-body" id="statusBody">
+      <p class="sd-intro">
+        Every deploy runs <code>scripts/self-audit.mjs</code> against the built static output and writes <code>/status.json</code>.
+        If any parity assertion fails, CI blocks the deploy.
+      </p>
+      <div class="sd-summary" id="sdSummary">Loading live telemetry…</div>
+      <div class="sd-checks" id="sdChecks"></div>
+      <div class="sd-meta mono" id="sdMeta"></div>
+    </div>
+  </aside>
+</div>
+
+<script is:inline>
+(function () {
+  var backdrop = document.getElementById('statusBackdrop');
+  var closeBtn = document.getElementById('statusClose');
+  var summary = document.getElementById('sdSummary');
+  var checksEl = document.getElementById('sdChecks');
+  var metaEl = document.getElementById('sdMeta');
+  if (!backdrop || !summary || !checksEl) return;
+
+  var loaded = false;
+
+  function renderStatus(data) {
+    var passed = (data.checks || []).filter(function (c) { return c.ok; }).length;
+    var total = (data.checks || []).length;
+    summary.innerHTML =
+      '<span class="pill' + (data.ok ? '' : ' off') + '">' +
+      (data.ok ? '● ALL PARITY CHECKS PASSED' : '✕ PARITY DRIFT DETECTED') +
+      '</span> ' +
+      '<strong class="mono">' + passed + '/' + total + ' checks</strong> · ' +
+      '<span class="mono">index.html ' + data.indexHtmlKb + ' KB</span> · ' +
+      '<span class="mono">' + data.routeCount + ' routes</span>';
+
+    checksEl.innerHTML = '';
+    (data.checks || []).forEach(function (c) {
+      var row = document.createElement('div');
+      row.className = 'sd-row';
+      var left = document.createElement('div');
+      var name = document.createElement('div');
+      name.className = 'sd-row-name';
+      name.textContent = c.name;
+      var detail = document.createElement('div');
+      detail.className = 'sd-row-detail';
+      detail.textContent = c.detail;
+      left.appendChild(name);
+      left.appendChild(detail);
+
+      var badge = document.createElement('span');
+      badge.className = 'pill' + (c.ok ? '' : ' off');
+      badge.textContent = c.ok ? 'PASS' : 'FAIL';
+
+      row.appendChild(left);
+      row.appendChild(badge);
+      checksEl.appendChild(row);
+    });
+
+    if (metaEl) {
+      metaEl.textContent =
+        'Last verified: ' + (data.auditedAt || 'build time') +
+        (data.commit ? ' · commit ' + data.commit.slice(0, 7) : '') +
+        ' · source: /status.json';
+    }
+  }
+
+  function load() {
+    if (loaded) return;
+    fetch('/status.json')
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (data) { loaded = true; renderStatus(data); })
+      .catch(function () {
+        summary.textContent = 'Run npm run build to generate /status.json locally.';
+      });
+  }
+
+  function open() {
+    backdrop.hidden = false;
+    load();
+  }
+
+  function close() {
+    backdrop.hidden = true;
+  }
+
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  backdrop.addEventListener('click', function (e) { if (e.target === backdrop) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !backdrop.hidden) close(); });
+  window.addEventListener('open-status-drawer', open);
+  document.querySelectorAll('[data-open-status]').forEach(function (el) {
+    el.addEventListener('click', open);
+  });
+})();
+</script>
+
+<style is:global>
+.status-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 290;
+  background: rgba(28, 25, 23, 0.42);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: flex-end;
+}
+.status-backdrop[hidden] {
+  display: none;
+}
+.status-drawer {
+  width: min(460px, 100%);
+  height: 100%;
+  background: var(--panel);
+  border-left: 1px solid var(--border2);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.sd-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel2);
+}
+.sd-kicker {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--sage);
+}
+.sd-title {
+  font-size: 21px;
+  margin: 6px 0 0;
+  line-height: 1.2;
+}
+.sd-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--border2);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 18px;
+  cursor: pointer;
+  flex: none;
+}
+.sd-close:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+.sd-body {
+  padding: 18px 20px 28px;
+  overflow-y: auto;
+  flex: 1;
+}
+.sd-intro {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.sd-intro code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  color: var(--ink);
+}
+.sd-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  margin-bottom: 14px;
+}
+.sd-checks {
+  display: grid;
+  gap: 8px;
+}
+.sd-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #FFFEFB;
+}
+.sd-row-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.sd-row-detail {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.sd-meta {
+  margin-top: 16px;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+</style>

@@ -1,0 +1,73 @@
+{
+  "syncedAt": "2026-12-26T03:25:00Z",
+  "github": {
+    "publicRepos": 47,
+    "username": "jugalsheth"
+  },
+  "agencyInABox": {
+    "name": "agency-in-a-box",
+    "repoUrl": "https://github.com/jugalsheth/agency-in-a-box",
+    "release": "v0.3.0",
+    "license": "MIT",
+    "tests": 305,
+    "tagline": "One idea in → a gated multi-surface ContentPack out (reel script, LinkedIn post, carousel, newsletter). Real source research, 3-tier eval gate, human-approved, provider-agnostic.",
+    "zeroCloneCmd": "uvx --from git+https://github.com/jugalsheth/agency-in-a-box agency demo"
+  },
+  "productionAiLab": {
+    "name": "production-ai-lab",
+    "repoUrl": "https://github.com/jugalsheth/production-ai-lab",
+    "quarter": "Q1: Proof & evals",
+    "tagline": "One small proof a week: reproducing or hardening top AI & data work through a production lens — parity checks, evals, cost, and failure modes.",
+    "nextUp": "Mapper W4 — audit kit + README",
+    "weeks": [
+      {
+        "week": "2026-W52",
+        "title": "raven-audit mini",
+        "slug": "2026-W52-raven-audit-mini",
+        "url": "https://github.com/jugalsheth/production-ai-lab/tree/main/2026-W52-raven-audit-mini",
+        "parity": "6/6",
+        "proof": "Grading a compressed 128-token summary instead of full agent trajectories keeps tool-sequence defects (18/18) but is completely blind to defects in dropped fields — arguments, results, costs (0/27)."
+      },
+      {
+        "week": "2026-W51",
+        "title": "EvalSpec mini",
+        "slug": "2026-W51-evalspec-mini",
+        "url": "https://github.com/jugalsheth/production-ai-lab/tree/main/2026-W51-evalspec-mini",
+        "parity": "6/6",
+        "proof": "Original comparability checker on EvalSpec field tiers (arXiv:2612.11906): 12 synthetic benchmark pairs split 4 comparable / 6 not comparable / 2 unanswerable; missing metadata never passes."
+      },
+      {
+        "week": "2026-W50",
+        "title": "Snowflake unused-procedure detection",
+        "slug": "2026-W50-snowflake-unused-procedure-detection",
+        "url": "https://github.com/jugalsheth/production-ai-lab/tree/main/2026-W50-snowflake-unused-procedure-detection",
+        "parity": "5/5",
+        "proof": "Missing from one window is a candidate, not a deletion. Separates 4 observed procedures, 3 candidates, 1 dropped, 1 ambiguous overloaded name, and 1 orphan."
+      },
+      {
+        "week": "2026-W49",
+        "title": "ShellBench mini",
+        "slug": "2026-W49-shellbench-mini",
+        "url": "https://github.com/jugalsheth/production-ai-lab/tree/main/2026-W49-shellbench-mini",
+        "parity": "7/7",
+        "proof": "Runnable mini-reproduction of ShellBench (12 tasks × 3 attempts, correctness & safety graded separately): Pass@1 8.3%, Pass@3 91.7%, Pass^3 0.0% — retries rescue 10/11 tasks, and one correct attempt still leaks a secret."
+      },
+      {
+        "week": "2026-W48",
+        "title": "Snowflake dependency graph",
+        "slug": "2026-W48-snowflake-dependency-graph",
+        "url": "https://github.com/jugalsheth/production-ai-lab/tree/main/2026-W48-snowflake-dependency-graph",
+        "parity": "5/5",
+        "proof": "Turns extracted edges into a blast-radius picture: fixture graph (11 nodes, 10 edges) catches 1 cycle & 1 dead end; W1 demo graph (20 nodes, 23 edges) reveals the biggest blast radius is a stage, not a table."
+      },
+      {
+        "week": "2026-W47",
+        "title": "Snowflake dependency extractor",
+        "slug": "2026-W47-snowflake-dependency-extractor",
+        "url": "https://github.com/jugalsheth/production-ai-lab/tree/main/2026-W47-snowflake-dependency-extractor",
+        "parity": "4/4",
+        "proof": "ACCESS_HISTORY already knows every dependency — the extractor just reads it. 23 edges extracted from 16 synthetic queries with full parity."
+      }
+    ]
+  }
+}

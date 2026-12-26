@@ -1,0 +1,22 @@
+---
+import EditorialLayout from '../layouts/EditorialLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<EditorialLayout
+  title={`404 — Page Not Found | ${SITE.name}`}
+  description="This route doesn't exist — at least it returned 404 instead of a silent green 200."
+  canonicalPath="/404/"
+>
+  <div class="kicker">HTTP 404 · Loud failure</div>
+  <h1>This route doesn't exist.</h1>
+  <p class="lede">
+    Good news: it failed loudly instead of returning a silent green 200 with missing rows.
+  </p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px">
+    <a class="btn btn-lime" href="/">Back to The Data Factory →</a>
+    <a class="btn btn-ghost" href="/lab/">Explore the Lab</a>
+    <a class="btn btn-ghost" href="/blog/">Read the Blog</a>
+    <button type="button" class="btn btn-ghost" data-open-cmdk>Search with ⌘K</button>
+  </div>
+</EditorialLayout>

@@ -1,0 +1,95 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+import DeltaSubscribe from '../../components/DeltaSubscribe.astro';
+import { SITE } from '../../data/site';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Green Jobs Lie',
+  description:
+    'Green jobs lie. A job can succeed while the data is wrong — every dashboard green, every check passed, and the numbers still wrong. What the phrase means, and the four failures that prove it.',
+  image: SITE.ogImage,
+  author: { '@type': 'Person', name: SITE.name, url: `${SITE.url}/` },
+  datePublished: '2026-11-17',
+  dateModified: '2026-12-26',
+  mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE.url}/green-jobs-lie/` },
+  publisher: { '@type': 'Person', name: SITE.name, url: `${SITE.url}/` },
+};
+---
+
+<EditorialLayout
+  title={`Green Jobs Lie — ${SITE.name}`}
+  description="Green jobs lie. A job can succeed while the data is wrong — every dashboard green, every check passed, and the numbers still wrong. What the phrase means, and the four failures that prove it."
+  ogTitle="Green Jobs Lie"
+  ogDescription="A green pipeline is not proof the data is right. Every incident below passed its checks. The dashboards were green. The data was wrong."
+  ogType="article"
+  canonicalPath="/green-jobs-lie/"
+  publishedTime="2026-11-17"
+  jsonLd={schema}
+>
+  <article>
+    <div class="kicker">The idea</div>
+    <h1>Green Jobs Lie.</h1>
+    <p class="byline">{SITE.name} &nbsp;·&nbsp; Nov 17, 2026</p>
+
+    <p class="principle">
+      <strong>
+        Green jobs lie: a job can succeed while the data is wrong. Every incident below passed its checks. The dashboards were green. The data was wrong.
+      </strong>
+    </p>
+
+    <p>
+      Not the environmental kind. I mean the green checkmark — the green dot on the dashboard, the green "success" on the pipeline run, the green status that tells the room everything is fine.
+    </p>
+
+    <p>
+      It is not fine. A pipeline job can succeed and still return the wrong answer. A query can run without errors and still drop the rows that matter. A dashboard can be green while the business decides on numbers that were never true.
+    </p>
+
+    <p>
+      That is what "green jobs lie" means. And it is the failure mode I keep finding in production data systems — not crashes, not timeouts, but silent wrongness. The system did exactly what it was told. What it was told was wrong.
+    </p>
+
+    <h2>Four failures that prove it</h2>
+
+    <p>
+      <strong>01 — The approval queue.</strong> Every job was green. About 15% of the purchase orders waiting for approval were invisible to the people supposed to approve them, because an <code>INNER JOIN</code> on a cross-system ID silently drops the rows that don't match. The fix: a <code>LEFT JOIN</code> and boundary-aware fuzzy matching. Visibility went 85% → 100%. <a href="/blog/approval-queue-lying/">Full story →</a>
+    </p>
+
+    <p>
+      <strong>02 — A round number is a fingerprint.</strong> Salaries were stuck at exactly 5,600. Not 5,612. Not 5,589. Exactly 5,600 — which is 28 batches × 200. When a count lands on a round number, suspect pagination, not luck. A full page that returns exactly the page size is a warning, not a result.
+    </p>
+
+    <p>
+      <strong>03 — Claim before you send.</strong> 952 emails went to 242 people. One admin got 8 copies. Two workers reading the same queue will both send — unless one claims the work atomically first. Idempotency isn't a feature. It's the design. <a href="/blog/one-approval-two-writes/">Related case study: One Approval, Two Writes →</a>
+    </p>
+
+    <p>
+      <strong>04 — Never trust an exact-match join across two systems of record.</strong> An <code>INNER JOIN</code> quietly ate 280 expense reports — and $181M+ got falsely flagged in the process. The query didn't fail. It just returned less truth.
+    </p>
+
+    <h2>What to check in your own system</h2>
+
+    <p>Monitor the result, not the job. A green job tells you the code ran. It tells you nothing about whether the data is right.</p>
+
+    <ol>
+      <li><strong>Count what should be there, not just what arrived.</strong> Reconcile against the source of truth — a query cannot audit itself.</li>
+      <li><strong>Track match rate as a metric.</strong> The day a format changes upstream, your match rate is the first thing that moves. If nobody is watching it, the queue just gets quietly shorter.</li>
+      <li><strong>Give every join a fallback.</strong> A missing dimension should degrade a row, never delete it.</li>
+      <li><strong>Suspect round numbers.</strong> A count that lands exactly on a page size or a batch multiple is a signal, not a coincidence.</li>
+    </ol>
+
+    <h2>The lesson</h2>
+
+    <p class="closing">
+      Jobs lie by omission. The fix isn't more monitoring on the job. It's a parity check on the result: count what should be there, and make the gap visible.
+    </p>
+
+    <p class="closing">
+      I tell one of these stories every Wednesday in the "Green Jobs Lie" series on <a href={SITE.links.instagramBuilds} target="_blank" rel="noreferrer">@jugal.builds</a> — prove it with weekly open-source modules in the <a href="/lab/">Compounding Lab</a> — and write one short, practical data engineering lesson every day in <a href={SITE.links.deltaSubscribe} target="_blank" rel="noreferrer">THE DELTA</a>.
+    </p>
+  </article>
+
+  <DeltaSubscribe />
+</EditorialLayout>

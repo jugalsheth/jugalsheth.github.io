@@ -1,0 +1,130 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+import DeltaSubscribe from '../../components/DeltaSubscribe.astro';
+import { SITE } from '../../data/site';
+import lab from '../../data/lab.json';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `Featured — ${SITE.name}`,
+  description:
+    'The work that proves the point: Green Jobs Lie, production-ai-lab, agency-in-a-box, a production CDC pipeline, the blog, THE DELTA, and press.',
+  url: `${SITE.url}/featured/`,
+  author: { '@type': 'Person', name: SITE.name, url: `${SITE.url}/` },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Green Jobs Lie', url: `${SITE.url}/green-jobs-lie/` },
+      { '@type': 'ListItem', position: 2, name: 'production-ai-lab — The Compounding Lab', url: `${SITE.url}/lab/` },
+      { '@type': 'ListItem', position: 3, name: 'agency-in-a-box (MIT Open-Source AI Harness)', url: lab.agencyInABox.repoUrl },
+      { '@type': 'ListItem', position: 4, name: 'Building a Production CDC Pipeline from ERP to Snowflake', url: SITE.links.mediumCdc },
+      { '@type': 'ListItem', position: 5, name: 'The Approval Queue Was Lying', url: `${SITE.url}/blog/approval-queue-lying/` },
+      { '@type': 'ListItem', position: 6, name: 'One Approval, Two Writes', url: `${SITE.url}/blog/one-approval-two-writes/` },
+      { '@type': 'ListItem', position: 7, name: 'THE DELTA', url: SITE.links.deltaSubscribe },
+      { '@type': 'ListItem', position: 8, name: 'Press: TradingView / OnInvest', url: SITE.links.pressTradingView },
+    ],
+  },
+};
+---
+
+<EditorialLayout
+  title={`Featured — ${SITE.name}`}
+  description="The work that proves the point: Green Jobs Lie, production-ai-lab, agency-in-a-box, a production CDC pipeline, the blog, THE DELTA, and press. Everything here is public, and every claim is tied to something you can read or run."
+  ogDescription="The work that proves the point: Green Jobs Lie, open-source labs, a production CDC pipeline, the blog, THE DELTA, and press."
+  canonicalPath="/featured/"
+  jsonLd={schema}
+>
+  <h1>Featured</h1>
+  <p class="lede">
+    The work that proves the point. Writing, open-source labs, the newsletter, and press — everything here is public, and every claim is tied to something you can read or run.
+  </p>
+  <hr />
+
+  <article class="feat-item">
+    <div class="kicker">The idea</div>
+    <h2><a href="/green-jobs-lie/">Green Jobs Lie</a></h2>
+    <p class="meta">Nov 17, 2026</p>
+    <p>A job can succeed while the data is wrong. The named idea: test the output, not the job — because a green checkmark is not proof the numbers are right.</p>
+    <p><a class="readmore" href="/green-jobs-lie/">Read the idea →</a></p>
+  </article>
+
+  <article class="feat-item">
+    <div class="kicker">Open source · Weekly proof</div>
+    <h2><a href="/lab/">production-ai-lab — The Compounding Lab</a></h2>
+    <p class="meta">{lab.productionAiLab.weeks.length} consecutive weekly modules · Snowflake Dependency Mapper (W47, W48, W50) + AI Evals (W49, W51, W52)</p>
+    <p>{lab.productionAiLab.tagline}</p>
+    <p>
+      <a class="readmore" href="/lab/">Inspect all {lab.productionAiLab.weeks.length} modules →</a>
+      &nbsp;&nbsp;
+      <a class="readmore" href={lab.productionAiLab.repoUrl} target="_blank" rel="noreferrer">View on GitHub ↗</a>
+    </p>
+  </article>
+
+  <article class="feat-item">
+    <div class="kicker">Open source · MIT · {lab.agencyInABox.release}</div>
+    <h2><a href={lab.agencyInABox.repoUrl} target="_blank" rel="noreferrer">agency-in-a-box</a></h2>
+    <p class="meta">{lab.agencyInABox.tests} passing tests · $0 zero-clone demo · provider-agnostic</p>
+    <p>{lab.agencyInABox.tagline}</p>
+    <p><a class="readmore" href={lab.agencyInABox.repoUrl} target="_blank" rel="noreferrer">View repo &amp; run $0 demo ↗</a></p>
+  </article>
+
+  <article class="feat-item">
+    <div class="kicker">Article · Medium</div>
+    <h2><a href={SITE.links.mediumCdc} target="_blank" rel="noreferrer">Building a Production CDC Pipeline from ERP to Snowflake</a></h2>
+    <p class="meta">Apr 13, 2026 &nbsp;·&nbsp; 8 min read</p>
+    <p>Most tutorials show how to set up change data capture. Almost none show what happens when it runs in production under real load — and what has to be rebuilt when it doesn't.</p>
+    <p><a class="readmore" href={SITE.links.mediumCdc} target="_blank" rel="noreferrer">Read on Medium ↗</a></p>
+  </article>
+
+  <article class="feat-item">
+    <div class="kicker">Production lessons</div>
+    <h2><a href="/blog/approval-queue-lying/">The Approval Queue Was Lying</a></h2>
+    <p class="meta">Nov 9, 2026 &nbsp;·&nbsp; 6 min read</p>
+    <p>Every job was green. The purchase orders waiting for approval were invisible to the people supposed to approve them — because a join silently drops the rows that don't match.</p>
+    <p><a class="readmore" href="/blog/approval-queue-lying/">Read the article →</a></p>
+  </article>
+
+  <article class="feat-item">
+    <div class="kicker">Production lessons</div>
+    <h2><a href="/blog/one-approval-two-writes/">One Approval, Two Writes</a></h2>
+    <p class="meta">Nov 9, 2026 &nbsp;·&nbsp; 6 min read</p>
+    <p>An approver clicked approve once. The system triggered the write twice — because an ID built from the current time deduplicates nothing.</p>
+    <p><a class="readmore" href="/blog/one-approval-two-writes/">Read the article →</a></p>
+  </article>
+
+  <article class="feat-item">
+    <div class="kicker">Press</div>
+    <h2><a href={SITE.links.pressTradingView} target="_blank" rel="noreferrer">Quoted: when AI knows it's being tested</a></h2>
+    <p class="meta">Oct 28, 2026 &nbsp;·&nbsp; TradingView / OnInvest (RU)</p>
+    <p>Quoted on how AI models behave differently when they know they're being tested — and what that means for trusting test results.</p>
+    <p><a class="readmore" href={SITE.links.pressTradingView} target="_blank" rel="noreferrer">Read the article ↗</a></p>
+  </article>
+
+  <article class="feat-item">
+    <div class="kicker">Speaking · New York City</div>
+    <h2>{SITE.speaking.status}</h2>
+    <p class="meta">Available for NYC meetups, engineering summits, and podcasts</p>
+    <p>{SITE.speaking.summary}</p>
+    <ul>
+      {SITE.speaking.talks.map((t) => (
+        <li><strong>{t.title}:</strong> {t.angle}</li>
+      ))}
+    </ul>
+  </article>
+
+  <DeltaSubscribe />
+</EditorialLayout>
+
+<style>
+.feat-item {
+  margin: 0 0 34px;
+}
+.feat-item h2 {
+  margin: 8px 0 8px;
+}
+.readmore {
+  font-size: 14px;
+  font-weight: 600;
+}
+</style>

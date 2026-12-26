@@ -1,0 +1,320 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { SITE } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogType?: 'website' | 'article';
+  canonicalPath?: string;
+  publishedTime?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  maxWidth?: string;
+}
+
+const {
+  title,
+  description,
+  ogTitle,
+  ogDescription,
+  ogType = 'website',
+  canonicalPath,
+  publishedTime,
+  jsonLd,
+  maxWidth = '720px',
+} = Astro.props;
+
+const path = Astro.url.pathname;
+const navLinks = [
+  { label: 'Portfolio', href: '/' },
+  { label: 'Featured', href: '/featured/' },
+  { label: 'Lab', href: '/lab/' },
+  { label: 'Blog', href: '/blog/' },
+  { label: 'Resume', href: '/resume/' },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogTitle={ogTitle}
+  ogDescription={ogDescription}
+  ogType={ogType}
+  canonicalPath={canonicalPath}
+  publishedTime={publishedTime}
+  jsonLd={jsonLd}
+>
+  <div class="ed-wrap" style={`max-width:${maxWidth}`}>
+    <header class="ed-header">
+      <div class="ed-top">
+        <div class="ed-brand mono">
+          <a href="/">{SITE.name}</a> &nbsp;·&nbsp; {SITE.brand}
+        </div>
+        <div class="ed-utils">
+          <button type="button" class="ed-pill mono" data-open-status title="View live site parity telemetry">
+            <span class="ed-dot"></span> OPERATIONAL
+          </button>
+          <button type="button" class="ed-cmdk mono" data-open-cmdk title="Open command palette (Cmd+K)">
+            ⌘K
+          </button>
+        </div>
+      </div>
+      <nav class="ed-nav" aria-label="Primary">
+        {navLinks.map((link) => (
+          <a href={link.href} aria-current={path === link.href ? 'page' : undefined}>
+            {link.label}
+          </a>
+        ))}
+        <a href={SITE.links.deltaSubscribe} target="_blank" rel="noreferrer">THE DELTA ↗</a>
+        <a href={SITE.links.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+      </nav>
+    </header>
+
+    <main id="main-content" class="ed-main">
+      <slot />
+    </main>
+
+    <footer class="ed-footer">
+      <div class="ed-footer-links">
+        <a href="/">← Portfolio</a>
+        <a href="/featured/">Featured</a>
+        <a href="/lab/">Lab</a>
+        <a href="/blog/">Blog</a>
+        <a href="/resume/">Resume</a>
+        <a href="/feed.xml">RSS</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+      <p class="ed-copy">© 2026 {SITE.name} · {SITE.location}</p>
+    </footer>
+  </div>
+</BaseLayout>
+
+<style is:global>
+.ed-wrap {
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.ed-header {
+  padding: 26px 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+.ed-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ed-brand {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.ed-brand a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+}
+.ed-brand a:hover {
+  color: var(--accent);
+}
+.ed-utils {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ed-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--sage);
+  background: var(--sage-dim);
+  border: 1px solid rgba(95, 133, 117, 0.35);
+  border-radius: 999px;
+  padding: 4px 9px;
+  cursor: pointer;
+}
+.ed-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sage);
+}
+.ed-cmdk {
+  font-size: 11px;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+.ed-cmdk:hover,
+.ed-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.ed-nav {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 14px;
+}
+.ed-nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.ed-nav a:hover,
+.ed-nav a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+.ed-main {
+  padding-top: 28px;
+}
+.ed-main a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.ed-main a:hover {
+  text-decoration: underline;
+}
+.ed-main a.btn-lime {
+  color: #FFFDF8;
+}
+.ed-main a.btn-ghost {
+  color: var(--text);
+}
+.ed-main .kicker {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.ed-main h1 {
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 600;
+  font-size: 42px;
+  line-height: 1.08;
+  margin: 14px 0 10px;
+}
+.ed-main h2 {
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.2;
+  margin: 34px 0 10px;
+}
+.ed-main h2 a {
+  color: var(--ink);
+}
+.ed-main h2 a:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+.ed-main p {
+  margin: 0 0 16px;
+  line-height: 1.72;
+}
+.ed-main .lede {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+.ed-main .byline,
+.ed-main .meta {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+.ed-main .principle {
+  font-size: 18px;
+  line-height: 1.6;
+  background: var(--panel);
+  border-left: 3px solid var(--accent);
+  padding: 16px 20px;
+  margin: 24px 0;
+  border-radius: 0 10px 10px 0;
+}
+.ed-main code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.88em;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+.ed-main ol,
+.ed-main ul {
+  margin: 0 0 16px;
+  padding-left: 24px;
+}
+.ed-main li {
+  margin-bottom: 10px;
+  line-height: 1.7;
+}
+.ed-main hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 32px 0;
+}
+.ed-main .closing {
+  font-size: 18px;
+  line-height: 1.6;
+}
+.ed-footer {
+  border-top: 1px solid var(--line);
+  margin-top: 48px;
+  padding: 24px 0 40px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.ed-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.ed-footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.ed-footer a:hover {
+  text-decoration: underline;
+}
+.ed-copy {
+  margin: 12px 0 0;
+  font-size: 13px;
+}
+@media (max-width: 560px) {
+  .ed-main h1 {
+    font-size: 32px;
+  }
+  .ed-main h2 {
+    font-size: 22px;
+  }
+}
+@media print {
+  .ed-header,
+  .ed-footer,
+  .skip-link,
+  .cmdk-backdrop,
+  .status-backdrop {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+  }
+  .ed-wrap {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+}
+</style>

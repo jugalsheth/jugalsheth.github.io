@@ -1,0 +1,172 @@
+---
+import EditorialLayout from '../../layouts/EditorialLayout.astro';
+import { SITE } from '../../data/site';
+import lab from '../../data/lab.json';
+---
+
+<EditorialLayout
+  title={`Resume — ${SITE.name}`}
+  description="Resume of Jugal Sheth — Senior AI Data Engineer in New York City specializing in Snowflake, Cortex, AWS, production CDC, and AI reliability."
+  canonicalPath="/resume/"
+  maxWidth="820px"
+>
+  <div class="res-bar">
+    <div>
+      <div class="kicker">Resume · New York City</div>
+      <h1 style="margin:6px 0 4px">{SITE.name}</h1>
+      <p class="meta" style="margin:0">
+        {SITE.jobTitle} at {SITE.company} &nbsp;·&nbsp; {SITE.location} &nbsp;·&nbsp;
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </p>
+    </div>
+    <button type="button" class="btn btn-lime no-print" onclick="window.print()">
+      Print / Save PDF
+    </button>
+  </div>
+
+  <p class="res-summary">
+    I own production data and AI systems end to end — the pipeline, the governance, the proof, and the team that runs it. My focus is silent failure: green jobs with wrong data, stale dimensions, duplicate identities, and AI features that only work in demos.
+  </p>
+
+  <section class="res-sec">
+    <h2>Production Systems Owned</h2>
+
+    <div class="res-entry">
+      <div class="res-entry-head">
+        <h3>Internal Procurement Data Platform (Solo End-to-End Build)</h3>
+        <span class="mono res-tag">Next.js · AWS Amplify · Snowflake · ERP</span>
+      </div>
+      <ul>
+        <li>Architected, built, and operate a 53,400+ line full-stack procurement platform with 77 API routes and 7+ integrations covering approvals, revisions, documents, and ERP sync.</li>
+        <li>Embedded parity reconciliation directly into every sync, achieving <strong>$0 variance vs. the ERP across 8 subsidiaries</strong> at financial close.</li>
+        <li>Diagnosed and fixed a silent cross-system <code>INNER JOIN</code> failure, lifting approval-queue visibility from <strong>85% → 100%</strong> and job-code match rate from 70% → 95%+.</li>
+        <li>Eliminated duplicate ERP purchase-order writes by collapsing dual triggers, replacing timestamp dedupe keys with business-key IDs, and adding atomic claim-before-write gates.</li>
+      </ul>
+    </div>
+
+    <div class="res-entry">
+      <div class="res-entry-head">
+        <h3>Real-Time ERP → Snowflake CDC Pipeline</h3>
+        <span class="mono res-tag">AWS · Webhooks · Snowflake · Idempotent Replay</span>
+      </div>
+      <ul>
+        <li>Built and operate solo a production change data capture pipeline with sub-minute freshness, <strong>0 errors across ~20k invocations</strong>, and operating cost under <strong>$15/month</strong>.</li>
+        <li>Designed cross-system job identity and idempotent replay semantics so retries never create duplicate downstream records.</li>
+      </ul>
+    </div>
+
+    <div class="res-entry">
+      <div class="res-entry-head">
+        <h3>HR Cloud Warehouse Migration &amp; Bi-Temporal Headcount Model</h3>
+        <span class="mono res-tag">Snowflake · dbt · Python · Window Functions</span>
+      </div>
+      <ul>
+        <li>Led a parity-first migration across 16 API domains and 17 nightly jobs — validated <strong>16/16 domains and 17/17 jobs</strong> before cutover.</li>
+        <li>Built a point-in-time headcount model at a <strong>3.5M-row daily grain</strong> (effective date + knowledge date) and rewrote a 6-minute analytical query down to <strong>under 30 seconds</strong>.</li>
+        <li>Recovered <strong>280/280</strong> expense reports silently dropped by an exact-match cross-system join (resolving $181M+ in false flags).</li>
+      </ul>
+    </div>
+
+    <div class="res-entry">
+      <div class="res-entry-head">
+        <h3>AI-Assisted Engineering &amp; Production Evals</h3>
+        <span class="mono res-tag">Snowflake Cortex · Cursor · Claude Code · Guardrails</span>
+      </div>
+      <ul>
+        <li>Led a team-wide Cursor rollout achieving a <strong>1.96× measured speed multiplier</strong> (model-based estimates) backed by human code review and evaluation gates.</li>
+        <li>Created the <strong>5-Metrics Production AI Readiness Framework</strong> (p95 latency, cost/request, task success, fallback rate, user correction rate) used to gate agent launches.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="res-sec">
+    <h2>Open Source &amp; Public Proof</h2>
+    <ul>
+      <li>
+        <strong><a href={lab.productionAiLab.repoUrl} target="_blank" rel="noreferrer">production-ai-lab</a></strong> — {lab.productionAiLab.weeks.length} consecutive weekly production proofs: Snowflake Dependency Mapper (W47 extractor, W48 blast-radius graph, W50 unused-procedure detection) and AI eval harnesses (W49 ShellBench mini, W51 EvalSpec mini, W52 raven-audit mini).
+      </li>
+      <li>
+        <strong><a href={lab.agencyInABox.repoUrl} target="_blank" rel="noreferrer">agency-in-a-box</a></strong> (MIT, {lab.agencyInABox.release}, {lab.agencyInABox.tests} passing tests) — Provider-agnostic AI content harness with 3-tier eval gate, human approval, and a $0 zero-clone demo.
+      </li>
+      <li>
+        <strong>THE DELTA</strong> — Daily data engineering newsletter (<a href={SITE.links.deltaSubscribe} target="_blank" rel="noreferrer">subscribe</a>), technical writing on <a href="/blog/">jugalsheth.com/blog</a> and <a href={SITE.links.medium} target="_blank" rel="noreferrer">Medium</a>, and public engineering breakdowns at <a href={SITE.links.instagramBuilds} target="_blank" rel="noreferrer">@jugal.builds</a>.
+      </li>
+      <li>
+        <strong>Press:</strong> Quoted in <a href={SITE.links.pressTradingView} target="_blank" rel="noreferrer">TradingView / OnInvest</a> on AI evaluation-awareness and trusting test results.
+      </li>
+    </ul>
+  </section>
+
+  <section class="res-sec">
+    <h2>Core Stack</h2>
+    <p class="res-stack">
+      <strong>Data &amp; Warehouse:</strong> Snowflake, Snowflake Cortex, dbt, SQL, Apache Kafka, PySpark, Apache Airflow, Change Data Capture (CDC)<br />
+      <strong>Cloud &amp; Full-Stack:</strong> AWS (Amplify, Glue, Lambda), Python, TypeScript, Next.js, Docker, GitHub Actions<br />
+      <strong>AI Engineering:</strong> Agent eval harnesses, guardrails, RAG architectures, MCP tool design, Cursor, Claude Code
+    </p>
+  </section>
+</EditorialLayout>
+
+<style>
+.res-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.res-summary {
+  margin: 18px 0 8px;
+  font-size: 15.5px;
+  color: var(--ink);
+}
+.res-sec {
+  margin-top: 24px;
+}
+.res-sec h2 {
+  font-size: 21px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+  margin: 20px 0 14px;
+}
+.res-entry {
+  margin-bottom: 18px;
+}
+.res-entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.res-entry h3 {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 17px;
+  margin: 0 0 6px;
+}
+.res-tag {
+  font-size: 11px;
+  color: var(--muted);
+}
+.res-entry ul {
+  margin: 4px 0 0;
+  font-size: 14.5px;
+}
+.res-entry li {
+  margin-bottom: 6px;
+}
+.res-stack {
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .res-entry {
+    break-inside: avoid;
+  }
+}
+</style>
