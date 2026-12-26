@@ -37,6 +37,7 @@ const requiredFiles = [
   'blog/one-approval-two-writes/index.html',
   'green-jobs-lie/index.html',
   'resume/index.html',
+  'factory/index.html',
   '404.html',
   'feed.xml',
   'llms.txt',

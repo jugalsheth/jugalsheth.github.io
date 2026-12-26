@@ -16,6 +16,7 @@ const LASTMOD_MAP = {
   'https://jugalsheth.com/blog/one-approval-two-writes/': '2026-12-26',
   'https://jugalsheth.com/green-jobs-lie/': '2026-12-26',
   'https://jugalsheth.com/resume/': labDate,
+  'https://jugalsheth.com/factory/': labDate,
 };
 
 export default defineConfig({
